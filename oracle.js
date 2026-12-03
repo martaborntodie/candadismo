@@ -4,9 +4,9 @@
     ['0', 'LE MAT', 'El Loco · Sagitario',
      'La locura sagrada. Sin número fijo, la figura camina por el borde del ala sobre la noche, con el pelo encendido por el viento y las luces de una ciudad muy abajo. No mira al suelo: confía en el vuelo. Es el espíritu de Sagitario, el viaje sin mapa, la libertad de lanzarse a lo desconocido. Lo que se abre aquí no pide certeza: pide movimiento.',
      'Sacred madness. With no fixed number, the figure walks the edge of the wing above the night, hair set alight by the wind, the lights of a city far below. She doesn’t look down: she trusts the flight. It is the spirit of Sagittarius, the journey without a map, the freedom to leap into the unknown. What opens here asks not for certainty but for movement.'],
-    ['I', 'LE BATELEUR', 'El Mago · «Afilá»',
-     'Afilá. Todo está sobre la mesa y todo gira a su alrededor: cuchillos, cucharas, platos. No los persigue, los atrae. Es la intuición afilada, el instante en que lo que deseas empieza a obedecerte. Una energía lunar, nocturna y magnética: confía en lo que sientes antes de saberlo y empieza ya con lo que tienes.',
-     'Afilá — sharpened. Everything is on the table and everything spins around her: knives, spoons, platters. She doesn’t chase them; she draws them in. It is intuition honed to an edge, the instant what you desire starts to obey you. A lunar energy, nocturnal and magnetic: trust what you feel before you know it, and begin now with what you have.'],
+    ['I', 'LE BATELEUR', 'El Mago',
+     'La atracción. Todo está sobre la mesa y todo gira a su alrededor: cuchillos, cucharas, platos. No los persigue, los atrae. Es la intuición aguda, el instante en que lo que deseas empieza a obedecerte. Una energía lunar, nocturna y magnética: confía en lo que sientes antes de saberlo y empieza ya con lo que tienes.',
+     'Attraction. Everything is on the table and everything spins around her: knives, spoons, platters. She doesn’t chase them; she draws them in. It is intuition honed to an edge, the instant what you desire starts to obey you. A lunar energy, nocturnal and magnetic: trust what you feel before you know it, and begin now with what you have.'],
     ['II', 'LA PAPESSE', 'La Papisa',
      'La gestación. Cubierta con un velo blanco, la figura reza tumbada ante un altar de oro y velas, y a su lado esperan los huevos. En el Marsella, junto a la Papisa hay un huevo: lo que se incuba en silencio, en lo más hondo, antes de salir al mundo. Los pollitos que caminan alrededor ya han nacido; el resto todavía se está formando. Es el saber callado, la fe en lo que aún no se ve. No tengas prisa: lo que guardas está creciendo.',
      'Gestation. Covered in a white veil, the figure prays lying before an altar of gold and candles, and beside her the eggs are waiting. In the Marseille deck there is an egg next to the High Priestess: what incubates in silence, in the deepest place, before coming out into the world. The chicks walking around have already hatched; the rest is still taking shape. This is quiet knowledge, faith in what cannot yet be seen. Do not hurry: what you are keeping is growing.'],
@@ -116,7 +116,7 @@
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
   var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1', 'XVI': 'assets/img/tarot/xvi.mp4?v=1', 'XX': 'assets/img/tarot/xx.mp4?v=1', 'XXIII': 'assets/img/tarot/xxiii.mp4?v=1' };
-  var ALIAS = { 'I': 'AFILÁ' };
+  var ALIAS = {};
   /* Otras versiones de la misma carta (foto o vídeo de Candadismo con su propio texto); sale una al azar */
   var ALT = {
     '555': [
