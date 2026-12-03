@@ -78,7 +78,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* Cartas con foto propia de Candadismo (número romano -> imagen) */
   var IMG = {
-    '0': 'assets/img/tarot/0.webp?v=1',
+    '0': 'assets/img/tarot/0.webp?v=2',
     'VI': 'assets/img/tarot/vi.webp?v=1',
     'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
