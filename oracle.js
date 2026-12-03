@@ -11,14 +11,14 @@
      'La gestación. Cubierta con un velo blanco, la figura reza tumbada ante un altar de oro y velas, y a su lado esperan los huevos. En el Marsella, junto a la Papisa hay un huevo: lo que se incuba en silencio, en lo más hondo, antes de salir al mundo. Los pollitos que caminan alrededor ya han nacido; el resto todavía se está formando. Es el saber callado, la fe en lo que aún no se ve. No tengas prisa: lo que guardas está creciendo.',
      'Gestation. Covered in a white veil, the figure prays lying before an altar of gold and candles, and beside her the eggs are waiting. In the Marseille deck there is an egg next to the High Priestess: what incubates in silence, in the deepest place, before coming out into the world. The chicks walking around have already hatched; the rest is still taking shape. This is quiet knowledge, faith in what cannot yet be seen. Do not hurry: what you are keeping is growing.'],
     ['III', 'L’IMPÉRATRICE', 'La Emperatriz',
-     'La abundancia. Sentada de frente en la orilla, bajo la luna, la figura lleva los brazos cubiertos de oro y relojes y sostiene un racimo de uvas a sus pies. Los billetes quedan esparcidos por la arena como hojas: no los persigue, le llegan. Es La Emperatriz: la fertilidad, la creación que se desborda, el placer de tener y de dar. Lo que siembras ahora da fruto; recíbelo sin culpa.',
-     'Abundance. Seated facing forward on the shore beneath the moon, the figure wears arms covered in gold and watches and holds a bunch of grapes at her feet. Banknotes lie scattered across the sand like leaves: she does not chase them, they come to her. This is the Empress: fertility, creation overflowing, the pleasure of having and of giving. What you sow now bears fruit; receive it without guilt.'],
+     'La creación desbordada. La melena roja brilla como fuego y se derrama por el suelo, el cuerpo envuelto en pelo naranja como una fiera recién nacida. La Emperatriz es la explosión creativa, la fertilidad, la sensualidad que no se esconde: todo crece a su alrededor sin pedir permiso. No es cálculo, es impulso y belleza. Deja que tus ideas se multipliquen: es tiempo de crear, de seducir y de florecer.',
+     'Overflowing creation. The red mane shines like fire and spills across the floor, the body wrapped in orange fur like a newborn wild creature. The Empress is creative explosion, fertility, sensuality that does not hide: everything grows around her without asking permission. It is not calculation, it is impulse and beauty. Let your ideas multiply: it is a time to create, to seduce and to bloom.'],
     ['IIII', 'L’EMPEREUR', 'El Emperador',
-     'La estructura. Sentada con firmeza en la orilla, como el Emperador en su trono, la figura deja que el mar moje los billetes a su alrededor sin moverse. Los relojes de oro marcan su tiempo y su valor; la mano sujeta las uvas sin dejarlas caer. Es el poder material, la estabilidad que se construye y se defiende. Ponle precio a lo que haces, pisa firme y ordena tu territorio.',
-     'Structure. Sitting firmly on the shore, like the Emperor on his throne, the figure lets the sea soak the banknotes around her without moving. Gold watches mark her time and her worth; her hand holds the grapes without letting them fall. This is material power, stability that is built and defended. Put a price on what you do, stand firm and set your territory in order.'],
+     'Construirse a una misma. La figura se fabrica su propia armadura con lo que tiene a mano: un corsé de cartón ajustado a su medida, lazos y brazaletes de cinta plateada. El Emperador es quien construye y gobierna su territorio; aquí el trono se levanta con materiales pobres y manos propias. Con las tijeras se corta el pelo que ya no le sirve: cada cambio de ciclo empieza con un corte. Lo que levantas tú, aunque sea de cartón, es tuyo y te sostiene.',
+     'Building yourself. The figure makes her own armour from whatever is at hand: a cardboard corset fitted to her measure, bows and cuffs of silver tape. The Emperor is the one who builds and governs his territory; here the throne is raised from humble materials and her own hands. With the scissors she cuts the hair that no longer serves her: every new cycle begins with a cut. What you raise yourself, even from cardboard, is yours and holds you up.'],
     ['V', 'LE PAPE', 'El Papa',
-     'La transmisión. Figuras con cabeza de zorro y hábito de monje rodean a la figura y tiran de una trenza como de una cuerda. En el Marsella, el Papa bendice a dos discípulos: aquí el rito es un juego de astucia, y lo que se enseña pasa de mano en mano, de una generación a otra. Es el puente entre lo de arriba y lo de abajo, el maestro y la tradición. Escucha a quien sabe, pero quédate con lo que te sirve.',
-     'Transmission. Fox-headed figures in monks’ habits surround the figure and pull on a braid as if it were a rope. In the Marseille deck the Pope blesses two disciples: here the rite is a game of cunning, and what is taught passes from hand to hand, from one generation to the next. This is the bridge between above and below, the master and tradition. Listen to those who know, but keep what serves you.'],
+     'La comunión. En mitad del bosque, la figura pincha y los ciervos se acercan a escuchar, como los discípulos que se arrodillan ante el Papa. Los platos son su altar y la música su sermón: el puente entre lo de arriba y lo de abajo, entre lo sagrado y la fiesta. El bosque hace de catedral. Comparte lo que sabes: tu forma de transmitir reúne a quienes te escuchan.',
+     'Communion. In the middle of the forest, the figure plays and the deer draw near to listen, like the disciples kneeling before the Pope. The decks are her altar and the music her sermon: the bridge between above and below, between the sacred and the party. The forest becomes a cathedral. Share what you know: your way of passing it on gathers those who listen to you.'],
     ['VI', 'L’AMOUREUX', 'El Enamorado · Géminis',
      'La elección. Dos miradas casi idénticas observan desde detrás de una reja: todavía no juegan, miran el tablero desde fuera. Cada pieza blanca tiene su sombra negra. Es la carta de Géminis: la dualidad que juega consigo misma, el placer de la estrategia, el vínculo entre dos que se reflejan. Antes de mover, toma distancia y mira las dos caras de lo que deseas: la elección verdadera es la que te hace sentir viva.',
      'The choice. Two almost identical gazes watch from behind a railing: they aren’t playing yet, they look at the board from outside. Every white piece has its black shadow. This is the Gemini card: duality playing with itself, the pleasure of strategy, the bond between two who mirror each other. Before you move, step back and look at both faces of what you desire: the true choice is the one that makes you feel alive.'],
@@ -26,17 +26,17 @@
      'La voluntad en movimiento. En el Marsella, la figura del carro no lleva riendas: los caballos avanzan porque ella avanza. Aquí no hay carro, solo un caballo y un cuerpo sobre la nieve: tumbados juntos, montando a pelo, dejando huellas en un paisaje en blanco. Es la alianza entre el instinto y la voluntad; nada se doma a la fuerza, todo se conduce desde dentro. El frío no la detiene y el pelo le arde como fuego. El momento pide avanzar con decisión y abrir camino donde todavía no lo hay.',
      'Will in motion. In the Marseille deck the charioteer holds no reins: the horses move because she moves. Here there is no chariot, only a horse and a body in the snow: lying side by side, riding bareback, leaving tracks across a blank landscape. It is the alliance between instinct and will; nothing is tamed by force, everything is guided from within. The cold does not stop her and her hair burns like fire. The moment asks you to move forward with resolve and open a path where there is none yet.'],
     ['VIII', 'LA JUSTICE', 'La Justicia',
-     'Hazlo tú misma. La figura se construye su propio cuerpo con lo que tiene a mano: un corsé de cartón ajustado a su medida, lazos y brazaletes de cinta plateada. No espera a que nadie la vista. Con las tijeras en la mano, como la espada de la Justicia, se corta el pelo: lo que sobra cae sobre la mesa entre recortes y rollos de cinta. Es la carta del equilibrio justo: darte exactamente lo que necesitas y soltar lo que ya no te corresponde. Un ciclo se cierra con un corte limpio. Lo que construyes con tus manos, aunque sea con materiales pobres, te sostiene.',
-     'Do it yourself. The figure builds her own body with whatever is at hand: a cardboard corset fitted to her measure, bows and cuffs of silver tape. She does not wait for anyone to dress her. Scissors in hand, like the sword of Justice, she cuts her own hair: what is left over falls onto the table among scraps and rolls of tape. This is the card of right balance: giving yourself exactly what you need and letting go of what no longer belongs to you. A cycle closes with a clean cut. What you build with your own hands, even from humble materials, holds you up.'],
+     'Tu lugar. Sentada en el centro de un monumento, entre dos leones dorados y bajo un arco, la figura ocupa el sitio del trono como la Justicia del Marsella entre sus dos columnas. Es el escudo de Andalucía y el orgullo de raíz: la justicia empieza por reconocer de dónde vienes y darte el lugar que te corresponde. Equilibrio, claridad y firmeza. Siéntate en tu sitio sin pedir permiso: lo que mereces te pertenece.',
+     'Your place. Seated at the centre of a monument, between two golden lions and beneath an arch, the figure takes the place of the throne like the Marseille Justice between her two columns. It is the Andalusian coat of arms and pride in your roots: justice begins by recognising where you come from and giving yourself the place you deserve. Balance, clarity and firmness. Take your seat without asking permission: what you deserve belongs to you.'],
     ['VIIII', 'L’HERMITE', 'El Ermitaño',
-     'La búsqueda. De noche y sobre la nieve, la figura camina encogida dentro de un abrigo blanco mientras los búhos la observan. El Ermitaño avanza solo, con la lámpara en alto, por un camino que nadie más ve. Los búhos son la sabiduría que mira en la oscuridad. Es la retirada voluntaria, el invierno que enseña, la experiencia que ilumina. Aléjate del ruido: lo que buscas se encuentra caminando sola.',
-     'The search. At night, on the snow, the figure walks hunched inside a white coat while the owls watch her. The Hermit moves forward alone, lamp held high, along a path no one else can see. The owls are the wisdom that sees in the dark. This is the chosen retreat, the winter that teaches, experience that gives light. Step away from the noise: what you are looking for is found by walking alone.'],
+     'El encierro. En un cuarto desnudo de cemento, la figura se sienta sola sobre un colchón mientras el agua cubre el suelo y los cisnes negros nadan a su alrededor. El Ermitaño se retira del mundo para escucharse: no huye, se recoge. La soledad es su lámpara; en el silencio aparece lo que el ruido tapaba. Enciérrate un tiempo contigo: lo que buscas está dentro.',
+     'Seclusion. In a bare concrete room, the figure sits alone on a mattress while water covers the floor and black swans swim around her. The Hermit withdraws from the world to listen to himself: he does not flee, he gathers inward. Solitude is his lamp; in the silence appears what the noise was covering. Shut yourself in with yourself for a while: what you are looking for is inside.'],
     ['X', 'LA ROUE DE FORTUNE', 'La Rueda de Fortuna',
      'El giro. Los dos platos giran bajo su mano como la rueda del Marsella, cuya manivela no sujeta nadie: aquí es ella quien la hace girar. Los relojes marcan el tiempo del Conejo Blanco, las cartas reparten la suerte y los conejos suben y bajan como las criaturas de la rueda. Como Alicia al caer por la madriguera, todo cambia de tamaño: las setas hacen crecer, el pelo se expande hasta los bordes y el mundo se queda pequeño. Un ciclo termina y otro empieza. No esperes a que la suerte gire sola: pon la mano y muévela tú.',
      'The turn. The two decks spin beneath her hand like the Marseille wheel, whose crank no one is holding: here she is the one who turns it. The clocks keep the White Rabbit’s time, the cards deal out luck, and the rabbits climb and fall like the creatures on the wheel. Like Alice tumbling down the rabbit hole, everything changes size: the mushrooms make you grow, her hair spreads to the edges and the world becomes too small. One cycle ends and another begins. Do not wait for luck to turn on its own: put your hand on it and turn it yourself.'],
     ['XI', 'LA FORCE', 'La Fuerza',
-     'Orgullo de raíz. Como en el escudo de Andalucía, la figura se sienta entre dos leones y ocupa el lugar de Hércules: no los vence, los acompaña. La fuerza nace de saber de dónde vienes y llevarlo encima sin pedir permiso. Instinto y tierra se vuelven una sola energía: un nuevo comienzo que se apoya en lo que ya eres.',
-     'Pride in your roots. As on the Andalusian coat of arms, the figure sits between two lions in Hercules’ place: she doesn’t defeat them, she keeps them company. Strength is born from knowing where you come from and carrying it without asking permission. Instinct and land become one energy — a new beginning resting on what you already are.'],
+     'Fuerza para ser rara. Sentada en el bosque, la figura tiene a su lado un lince blanco que mira de frente, tranquilo; el pelo recogido en dos lazos sobre la cabeza, como el sombrero en forma de infinito de La Fuerza. Un animal raro, que casi nadie ha visto, y una figura que no intenta parecerse a nadie. Es la autoestima de lo diferente: saberte rara y estar contenta de serlo, cuidar lo local, lo propio, lo nicho. La fuerza no está en encajar, sino en sostener tu rareza con calma.',
+     'Strength to be strange. Sitting in the forest, the figure has a white lynx beside her, staring straight ahead, calm; her hair is gathered into two loops on her head, like Strength’s infinity-shaped hat. A rare animal that hardly anyone has seen, and a figure who does not try to look like anyone else. This is the self-esteem of being different: knowing you are strange and being happy to be so, caring for the local, your own, the niche. Strength is not in fitting in but in holding your strangeness with calm.'],
     ['XII', 'LE PENDU', 'El Colgado',
      'La inversión. Colgada boca abajo frente a una iglesia de piedra en llamas, la figura mira de frente mientras el dinero sale volando entre chispas. El Colgado ve el mundo del revés, y por eso lo ve de verdad: lo que todos persiguen arde y se dispersa, y ella no hace nada por atraparlo. Es la pausa voluntaria, la entrega, el sacrificio que libera. Dale la vuelta a lo que creías importante: desde abajo, todo se ordena distinto.',
      'Inversion. Hanging upside down in front of a burning stone church, the figure looks straight ahead while money flies off among the sparks. The Hanged Man sees the world the wrong way up, and that is why he sees it truly: what everyone chases burns and scatters, and she makes no move to catch it. This is the chosen pause, surrender, the sacrifice that sets free. Turn what you thought mattered upside down: from below, everything falls into a different order.'],
@@ -81,7 +81,7 @@
     '0': 'assets/img/tarot/0.webp?v=2',
     'VI': 'assets/img/tarot/vi.webp?v=1',
     'I': 'assets/img/tarot/i.webp?v=1',
-    'XI': 'assets/img/tarot/xi.webp?v=1',
+    'XI': 'assets/img/tarot/xi.webp?v=2',
     'XVII': 'assets/img/tarot/xvii.webp?v=1',
     'VII': 'assets/img/tarot/vii.webp?v=1',
     'XXI': 'assets/img/tarot/xxi.webp?v=1',
@@ -89,12 +89,12 @@
     'X': 'assets/img/tarot/x.webp?v=1',
     'XIII': 'assets/img/tarot/xiii.webp?v=1',
     'XVIII': 'assets/img/tarot/xviii.webp?v=1',
-    'VIII': 'assets/img/tarot/viii.webp?v=1',
+    'VIII': 'assets/img/tarot/viii.webp?v=2',
     'II': 'assets/img/tarot/ii.webp?v=1',
-    'III': 'assets/img/tarot/iii.webp?v=1',
-    'IIII': 'assets/img/tarot/iiii.webp?v=1',
-    'V': 'assets/img/tarot/v.webp?v=1',
-    'VIIII': 'assets/img/tarot/viiii.webp?v=1',
+    'III': 'assets/img/tarot/iii.webp?v=2',
+    'IIII': 'assets/img/tarot/iiii.webp?v=2',
+    'V': 'assets/img/tarot/v.webp?v=2',
+    'VIIII': 'assets/img/tarot/viiii.webp?v=2',
     'XII': 'assets/img/tarot/xii.webp?v=1',
     'XIIII': 'assets/img/tarot/xiiii.webp?v=1',
     'XV': 'assets/img/tarot/xv.webp?v=1',
@@ -102,32 +102,19 @@
     'XX': 'assets/img/tarot/xx.webp?v=1'
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
-  var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1', 'XVI': 'assets/img/tarot/xvi.mp4?v=1', 'VIIII': 'assets/img/tarot/viiii.mp4?v=1', 'XX': 'assets/img/tarot/xx.mp4?v=1' };
+  var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1', 'XVI': 'assets/img/tarot/xvi.mp4?v=1', 'XX': 'assets/img/tarot/xx.mp4?v=1' };
   var ALIAS = { 'I': 'AFILÁ' };
   /* Otras versiones de la misma carta (foto o vídeo de Candadismo con su propio texto); sale una al azar */
   var ALT = {
-    '0': [
-      { img: 'assets/img/tarot/0-b.webp?v=1', vid: 'assets/img/tarot/0-b.mp4?v=1', name: 'El Loco',
-        es: 'El juego. Con peluca roja o vestida de arlequín, la figura vive rodeada de dálmatas: se abraza a uno de peluche, cena con otro sentado a la mesa, los pasea de noche. En el Marsella, al Loco lo acompaña un perro que le tira de la ropa: el instinto fiel que lo sigue a todas partes. Es la libertad de no tomarse en serio, la ternura y el disfraz. Sigue jugando: tu locura tiene quien la acompañe.',
-        en: 'Play. In a red wig or dressed as a harlequin, the figure lives surrounded by Dalmatians: she hugs a stuffed one, dines with another sitting at the table, walks them at night. In the Marseille deck the Fool is followed by a dog tugging at his clothes: the faithful instinct that goes with him everywhere. This is the freedom of not taking yourself seriously, tenderness and disguise. Keep playing: your madness has company.' }
-    ],
-    'VIIII': [
-      { img: 'assets/img/tarot/viiii-b.webp?v=1',
-        es: 'La luz en el bosque. Lejos de todo, la figura pincha entre los árboles y los ciervos se acercan sin miedo. Como el Ermitaño con su lámpara, lleva su propia luz a la espesura: la música es la señal que guía en la penumbra. La soledad aquí no es aislamiento, es escucha. Retírate a tu bosque y deja que lo salvaje venga a ti.',
-        en: 'Light in the forest. Far from everything, the figure plays among the trees and the deer come close without fear. Like the Hermit with his lamp, she carries her own light into the thicket: music is the signal that guides through the half-dark. Solitude here is not isolation, it is listening. Retreat into your forest and let the wild come to you.' }
-    ],
     'X': [
       { img: 'assets/img/tarot/x-b.webp?v=1',
         es: 'El azar. Rodeada de dados gigantes de colores, apilados y caídos por el suelo, la figura se queda quieta en medio de la tirada. La Rueda de Fortuna gira sin pedir permiso: lo que estaba arriba baja, lo que estaba abajo sube. Ningún número es definitivo. Juega tu jugada con estilo: la suerte también se provoca.',
         en: 'Chance. Surrounded by giant coloured dice, stacked up and tumbled on the ground, the figure stands still in the middle of the throw. The Wheel of Fortune turns without asking permission: what was up comes down, what was down rises. No number is final. Play your hand with style: luck can also be provoked.' }
     ],
     'XI': [
-      { img: 'assets/img/tarot/xi-b.webp?v=1',
+      { img: 'assets/img/tarot/xi-b.webp?v=2',
         es: 'La calma salvaje. Agachada entre dos tigres blancos, la figura abraza a uno con naturalidad mientras sus platos descansan en el suelo. La Fuerza no domina a la fiera: la reconoce como parte de sí. No hay miedo ni lucha, solo una alianza. El poder verdadero es tranquilo: mira de frente a lo que asusta y hazlo tuyo.',
-        en: 'Wild calm. Crouched between two white tigers, the figure hugs one of them as if it were nothing, her decks resting on the ground. Strength does not dominate the beast: it recognises it as part of itself. There is no fear and no struggle, only an alliance. True power is quiet: look straight at what frightens you and make it yours.' },
-      { img: 'assets/img/tarot/xi-c.webp?v=1',
-        es: 'La alianza. Sentada en el bosque, la figura tiene a su lado un lince que mira de frente, tranquilo. Su pelo se recoge en dos lazos sobre la cabeza, como el sombrero en forma de infinito de La Fuerza. No hay correa ni jaula: se acompañan. La fuerza verdadera no domestica, conversa con lo salvaje. Confía en tu instinto: camina contigo.',
-        en: 'Alliance. Sitting in the forest, the figure has a lynx beside her, staring straight ahead, calm. Her hair is gathered into two loops on her head, like Strength’s infinity-shaped hat. No leash, no cage: they keep each other company. True strength does not tame, it converses with the wild. Trust your instinct: it walks beside you.' }
+        en: 'Wild calm. Crouched between two white tigers, the figure hugs one of them as if it were nothing, her decks resting on the ground. Strength does not dominate the beast: it recognises it as part of itself. There is no fear and no struggle, only an alliance. True power is quiet: look straight at what frightens you and make it yours.' }
     ],
     'XII': [
       { img: 'assets/img/tarot/xii-b.webp?v=1',
@@ -151,24 +138,17 @@
         en: 'Stitching the wound. In a white dress stained with red, the figure threads a needle and pulls the thread with patience. She does not hide the marks: she mends them. Temperance is the art of joining what was separated, of moving what had stagnated until it flows again. Healing is not fast, it is precise. Stitch by stitch, what hurt becomes a seam.' }
     ],
     'XV': [
-      { img: 'assets/img/tarot/xv-b.webp?v=1',
-        es: 'El instinto. Con una melena roja que brilla como fuego y el cuerpo envuelto en pelo naranja, la figura se arrastra por el suelo como un animal que acecha. El Diablo es la fuerza que viene de abajo: el deseo, la tentación, la energía que no pide permiso. No es el mal: es lo que escondes y te da poder. Abraza tu parte salvaje sin dejar que te gobierne.',
-        en: 'Instinct. With a red mane that shines like fire and her body wrapped in orange fur, the figure crawls across the floor like an animal on the prowl. The Devil is the force that comes from below: desire, temptation, energy that asks no permission. It is not evil: it is what you hide and what gives you power. Embrace your wild side without letting it rule you.' }
-    ],
-    'XVI': [
-      { img: 'assets/img/tarot/xvi-b.webp?v=1',
-        es: 'El fuego. Detrás arde una casa y uno de los platos está en llamas, pero la figura sigue pinchando con un brazo de armadura y un vestido de metal. La Casa Dios es la estructura que se quema para liberar lo que tenía dentro. No apaga el fuego: lo usa. Lo que se derrumba a tu alrededor no te detiene; sigue tocando mientras todo cambia.',
-        en: 'Fire. Behind her a house is burning and one of the decks is in flames, but the figure keeps playing with an armoured arm and a dress of metal. The House of God is the structure that burns to free what it held inside. She does not put out the fire: she uses it. What collapses around you does not stop you; keep playing while everything changes.' }
+      { img: 'assets/img/tarot/xv-b.webp?v=2',
+        es: 'El apego. Los relojes de oro se amontonan en sus muñecas como grilletes y los billetes flotan en el agua a su alrededor, mientras la mano aprieta un racimo de uvas. El Diablo es el deseo de poseer, el placer y la ambición: una energía poderosa que puede liberar o encadenar. Disfruta de lo que tienes, pero pregúntate si eres tú quien lo sostiene o si es eso lo que te sujeta a ti.',
+        en: 'Attachment. Gold watches pile up on her wrists like shackles and banknotes float in the water around her, while her hand squeezes a bunch of grapes. The Devil is the desire to possess, pleasure and ambition: a powerful energy that can free or enchain. Enjoy what you have, but ask yourself whether you are the one holding it or whether it is holding you.' },
+      { img: 'assets/img/tarot/xv-c.webp?v=1', vid: 'assets/img/tarot/xv-c.mp4?v=1',
+        es: 'La obsesión. Con peluca roja o vestida de arlequín, la figura vive rodeada de dálmatas: se abraza a uno de peluche, cena con otro sentado a la mesa, los pasea de noche atados a su mano. El Diablo es el amor que se vuelve obsesión, el vínculo tóxico que no se suelta, el deseo de poseer lo que se quiere. Pero también es la luz que entra al mirar la sombra: reconocer tus rarezas, lo bueno y lo malo que tienes, y enseñarlo al mundo sin vergüenza. Lo que expones deja de dominarte.',
+        en: 'Obsession. In a red wig or dressed as a harlequin, the figure lives surrounded by Dalmatians: she hugs a stuffed one, dines with another sitting at the table, walks them at night tied to her hand. The Devil is love turned into obsession, the toxic bond that won’t let go, the desire to possess what one loves. But it is also the light that comes in when you look at the shadow: recognising your quirks, the good and the bad in you, and showing it to the world without shame. What you expose no longer rules you.' }
     ],
     'XVIII': [
-      { img: 'assets/img/tarot/xviii-b.webp?v=1',
-        es: 'Las aguas profundas. En un cuarto de cemento inundado, la figura se sienta en una cama rodeada de agua mientras los cisnes negros nadan a su alrededor. La Luna gobierna las mareas de dentro: la melancolía, los sueños, lo que se mueve bajo la superficie. Los cisnes son la belleza de lo oscuro. No tengas miedo de quedarte un rato en tus aguas: también ahí se aprende a nadar.',
-        en: 'Deep waters. In a flooded concrete room, the figure sits on a bed surrounded by water while black swans swim around her. The Moon governs the tides within: melancholy, dreams, what moves beneath the surface. The swans are the beauty of darkness. Do not be afraid to stay a while in your own waters: that is also where you learn to swim.' }
-    ],
-    'XVIIII': [
-      { img: 'assets/img/tarot/xviiii-b.webp?v=1',
-        es: 'Música al sol. A pleno día, la figura pincha sobre una balsa en mitad de un estanque verde, con el agua quieta reflejando el cielo. En el Marsella, bajo el Sol dos niños juegan en un jardín protegido: es la alegría sin sombra, el verano, la confianza. Todo flota y nada se hunde. Deja que te vean: es momento de brillar y compartir tu calor.',
-        en: 'Music in the sun. In broad daylight, the figure plays on a raft in the middle of a green pond, the still water reflecting the sky. In the Marseille deck, beneath the Sun two children play in a sheltered garden: joy without shadow, summer, trust. Everything floats and nothing sinks. Let yourself be seen: it is time to shine and share your warmth.' }
+      { img: 'assets/img/tarot/xviii-b.webp?v=2',
+        es: 'El reflejo. La luna sale sobre el mar y la figura se sienta en la orilla con los brazos cubiertos de oro, uvas a sus pies y billetes esparcidos por la arena. La Luna es la marea, la noche y también el espejismo: lo que brilla puede ser solo reflejo. Mira con calma lo que te deslumbra y quédate con lo que sigue ahí cuando baja la marea.',
+        en: 'Reflection. The moon rises over the sea and the figure sits on the shore with her arms covered in gold, grapes at her feet and banknotes scattered across the sand. The Moon is the tide, the night and also the mirage: what shines may only be a reflection. Look calmly at what dazzles you and keep what is still there when the tide goes out.' }
     ]
   };
   function versions(c) {
