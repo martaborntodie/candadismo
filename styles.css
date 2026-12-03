@@ -832,3 +832,4 @@ body { padding-top: var(--ph); }
 .tc__front.has-img .tc__name { font-size: clamp(10px, 1.05vw, 15px); padding-top: 4px; }
 .tc__front.has-img { padding: 11% 11% 9%; gap: 3%; }
 .tc__front.has-img .tc__name { padding-top: 3px; }
+.tc__alias { display: block; font-family: var(--sans); font-weight: 700; font-style: italic; font-size: .62em; letter-spacing: .22em; margin-top: 2px; color: rgba(40,42,46,.75); }

@@ -4,9 +4,9 @@
     ['0', 'LE MAT', 'El Loco',
      'La energía pura, sin número fijo. Un impulso que todavía no tiene forma y empuja hacia lo desconocido. Lo que se abre aquí no pide certeza: pide movimiento.',
      'Pure energy with no fixed number. An impulse that has no shape yet and pushes towards the unknown. What opens here asks not for certainty but for movement.'],
-    ['I', 'LE BATELEUR', 'El Mago',
-     'El comienzo. Sobre la mesa están todas las herramientas, aunque aún no sepas usarlas. Una mano apunta al cielo y otra a la tierra: el talento está, falta elegir.',
-     'The beginning. Every tool is on the table, even if you don’t yet know how to use them. One hand points to the sky, one to the earth: the talent is there, the choice is still missing.'],
+    ['I', 'LE BATELEUR', 'El Mago · «Afilá»',
+     'Afilá. Todo está sobre la mesa y todo gira a su alrededor: cuchillos, cucharas, platos. No los persigue, los atrae. Es la intuición afilada, el instante en que lo que deseas empieza a obedecerte. Una energía lunar, nocturna y magnética: confía en lo que sientes antes de saberlo y empieza ya con lo que tienes.',
+     'Afilá — sharpened. Everything is on the table and everything spins around her: knives, spoons, platters. She doesn’t chase them; she draws them in. It is intuition honed to an edge, the instant what you desire starts to obey you. A lunar energy, nocturnal and magnetic: trust what you feel before you know it, and begin now with what you have.'],
     ['II', 'LA PAPESSE', 'La Papisa',
      'La acumulación silenciosa. Un libro abierto que se lee hacia dentro. Algo está incubándose y necesita recogimiento antes de nacer.',
      'Silent accumulation. An open book read inwards. Something is incubating and needs stillness before it can be born.'],
@@ -78,15 +78,17 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* Cartas con foto propia de Candadismo (número romano -> imagen) */
   var IMG = {
+    'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
     'XVII': 'assets/img/tarot/xvii.webp?v=1'
   };
+  var ALIAS = { 'I': 'AFILÁ' };
   function face(c) {
     var img = IMG[c[0]];
     if (img) {
       return '<div class="tc__face tc__front has-img"><span class="tc__num">' + c[0] + '</span>' +
         '<span class="tc__img"><img src="' + img + '" alt="' + c[2] + '" draggable="false"></span>' +
-        '<span class="tc__name">' + c[1] + '</span></div>';
+        '<span class="tc__name">' + c[1] + (ALIAS[c[0]] ? '<small class="tc__alias">' + ALIAS[c[0]] + '</small>' : '') + '</span></div>';
     }
     return '<div class="tc__face tc__front"><span class="tc__num">' + c[0] + '</span>' +
       '<span class="tc__orn" aria-hidden="true">✶</span>' +
