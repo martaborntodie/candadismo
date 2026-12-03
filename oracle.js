@@ -64,9 +64,9 @@
     ['XX', 'LE JUGEMENT', 'El Juicio',
      'El llamado. Una trompeta despierta lo que estaba dormido y algo renace desde abajo. Un deseo irresistible de ser quien eres.',
      'The call. A trumpet wakes what was asleep and something rises again from below. An irresistible desire to become who you are.'],
-    ['XXI', 'LE MONDE', 'El Mundo',
-     'La realización total. Una figura danza dentro de una corona, rodeada por los cuatro elementos. Todo está en su sitio y el ciclo se completa.',
-     'Total fulfilment. A figure dances inside a wreath, surrounded by the four elements. Everything is in its place and the cycle is complete.']
+    ['XXI', 'LE MONDE', 'El Mundo · Acuario',
+     'La realización. Un universo entero cabe en una habitación: las paredes cubiertas de imágenes, los peluches alrededor, la música y la pantalla al alcance de la mano. En el centro, la figura se sienta como la bailarina del Mundo dentro de su corona, rodeada de todo lo que la forma. En la esquina alta de la carta vela el ángel, el signo de Acuario: la mente que inventa, lo raro convertido en propio, el futuro construido desde casa. El agua cae desde arriba como del cántaro de Acuario y lo bendice todo. No falta nada: lo que has reunido ya es un mundo completo, listo para salir afuera.',
+     'Fulfilment. A whole universe fits inside one room: walls covered in images, plush toys all around, the music and the screen within reach. At the centre the figure sits like the dancer of the World inside her wreath, surrounded by everything that shapes her. In the upper corner of the card the angel keeps watch, the sign of Aquarius: the mind that invents, the strange made one’s own, the future built from home. Water falls from above as from the Water Bearer’s jar and blesses it all. Nothing is missing: what you have gathered is already a complete world, ready to go out.']
   ];
   var POS = [
     ['Lo que fue', 'What was'],
@@ -83,7 +83,8 @@
     'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
     'XVII': 'assets/img/tarot/xvii.webp?v=1',
-    'VII': 'assets/img/tarot/vii.webp?v=1'
+    'VII': 'assets/img/tarot/vii.webp?v=1',
+    'XXI': 'assets/img/tarot/xxi.webp?v=1'
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
   var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1' };
