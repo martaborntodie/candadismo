@@ -844,3 +844,24 @@ body { padding-top: var(--ph); }
 .tc__front.has-img .tc__img { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; width: 100%; }
 .tc__front.has-img .tc__num { font-size: clamp(14px, 1.55vw, 22px); }
 .tc__front.has-img .tc__name { font-size: clamp(9px, .95vw, 13px); padding-top: 3px; }
+
+/* Cursor: espada plateada (solo con ratón) + estela de notas musicales plateadas (cursor.js) */
+@media (hover: hover) and (pointer: fine) {
+  html, body, * {
+    cursor: url(assets/img/cursor-sword.png) 2 2, auto !important;
+    cursor: -webkit-image-set(url(assets/img/cursor-sword.png) 1x, url(assets/img/cursor-sword@2x.png) 2x) 2 2, auto !important;
+  }
+  a, a *, button, button *, [role="button"], summary, label, .tile, .tile *, .door, .door *, .drag, .drag *, .die, .tc--deck, .tc--deck *, .crew-link, .crew-link *, .pl-bar {
+    cursor: url(assets/img/cursor-sword-hot.png) 2 2, pointer !important;
+    cursor: -webkit-image-set(url(assets/img/cursor-sword-hot.png) 1x, url(assets/img/cursor-sword-hot@2x.png) 2x) 2 2, pointer !important;
+  }
+}
+.note-trail { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+.note-trail .note { position: absolute; transform: translate(-50%, -50%); opacity: 0; animation: note-fly 1.6s ease-out forwards; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(255,255,255,.55)); will-change: transform, opacity; }
+.note-trail .note svg { display: block; width: 100%; height: 100%; overflow: visible; }
+@keyframes note-fly {
+  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
+  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--r)); }
+  70%  { opacity: .9; }
+  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 56px)) scale(.8) rotate(calc(var(--r) * 2)); }
+}
