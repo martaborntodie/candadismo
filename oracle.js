@@ -1,9 +1,9 @@
 /* Candadismo — Oráculo. Tarot de Marsella, 22 arcanos mayores, tirada de tres cartas. */
 (function () {
   var C = [
-    ['0', 'LE MAT', 'El Loco',
-     'La energía pura, sin número fijo. Un impulso que todavía no tiene forma y empuja hacia lo desconocido. Lo que se abre aquí no pide certeza: pide movimiento.',
-     'Pure energy with no fixed number. An impulse that has no shape yet and pushes towards the unknown. What opens here asks not for certainty but for movement.'],
+    ['0', 'LE MAT', 'El Loco · Sagitario',
+     'La locura sagrada. Sin número fijo, la figura camina por el borde del ala sobre la noche, con el pelo encendido por el viento y las luces de una ciudad muy abajo. No mira al suelo: confía en el vuelo. Es el espíritu de Sagitario, el viaje sin mapa, la libertad de lanzarse a lo desconocido. Lo que se abre aquí no pide certeza: pide movimiento.',
+     'Sacred madness. With no fixed number, the figure walks the edge of the wing above the night, hair set alight by the wind, the lights of a city far below. She doesn’t look down: she trusts the flight. It is the spirit of Sagittarius, the journey without a map, the freedom to leap into the unknown. What opens here asks not for certainty but for movement.'],
     ['I', 'LE BATELEUR', 'El Mago · «Afilá»',
      'Afilá. Todo está sobre la mesa y todo gira a su alrededor: cuchillos, cucharas, platos. No los persigue, los atrae. Es la intuición afilada, el instante en que lo que deseas empieza a obedecerte. Una energía lunar, nocturna y magnética: confía en lo que sientes antes de saberlo y empieza ya con lo que tienes.',
      'Afilá — sharpened. Everything is on the table and everything spins around her: knives, spoons, platters. She doesn’t chase them; she draws them in. It is intuition honed to an edge, the instant what you desire starts to obey you. A lunar energy, nocturnal and magnetic: trust what you feel before you know it, and begin now with what you have.'],
@@ -78,6 +78,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* Cartas con foto propia de Candadismo (número romano -> imagen) */
   var IMG = {
+    '0': 'assets/img/tarot/0.webp?v=1',
     'VI': 'assets/img/tarot/vi.webp?v=1',
     'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
