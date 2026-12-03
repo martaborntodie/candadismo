@@ -837,3 +837,10 @@ body { padding-top: var(--ph); }
 /* Carta con vídeo: el póster queda debajo; el vídeo solo se ve con la carta girada (Safari ignora backface en vídeo) */
 .tc__img video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; visibility: hidden; }
 .tc.is-flipped .tc__img video { visibility: visible; transition: visibility 0s .35s; }
+
+/* Cartas con foto/vídeo: la imagen ocupa casi toda la carta (marco fino, sin estirar: object-fit cover) */
+.tc__front.has-img { padding: 5% 5% 4.5%; gap: 2%; }
+.tc__front.has-img::before { inset: 5px; border-color: rgba(20,20,22,.35); }
+.tc__front.has-img .tc__img { flex: 1 1 auto; aspect-ratio: auto; min-height: 0; width: 100%; }
+.tc__front.has-img .tc__num { font-size: clamp(14px, 1.55vw, 22px); }
+.tc__front.has-img .tc__name { font-size: clamp(9px, .95vw, 13px); padding-top: 3px; }
