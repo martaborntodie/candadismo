@@ -19,9 +19,9 @@
     ['V', 'LE PAPE', 'El Papa',
      'El puente entre dos mundos. Una enseñanza que se transmite, un vínculo entre quien sabe y quien busca. Escucha la voz que señala un ideal.',
      'The bridge between two worlds. A teaching passed on, a bond between the one who knows and the one who seeks. Listen to the voice pointing to an ideal.'],
-    ['VI', 'L’AMOUREUX', 'El Enamorado',
-     'La elección del corazón. Varias fuerzas tiran de ti y un ángel apunta desde arriba. No es decidir lo correcto: es reconocer lo que te da placer y verdad.',
-     'The choice of the heart. Several forces pull at you while an angel aims from above. It is not about choosing right but recognising what brings you pleasure and truth.'],
+    ['VI', 'L’AMOUREUX', 'El Enamorado · Géminis',
+     'La elección. Dos miradas casi idénticas observan desde detrás de una reja: todavía no juegan, miran el tablero desde fuera. Cada pieza blanca tiene su sombra negra. Es la carta de Géminis: la dualidad que juega consigo misma, el placer de la estrategia, el vínculo entre dos que se reflejan. Antes de mover, toma distancia y mira las dos caras de lo que deseas: la elección verdadera es la que te hace sentir viva.',
+     'The choice. Two almost identical gazes watch from behind a railing: they aren’t playing yet, they look at the board from outside. Every white piece has its black shadow. This is the Gemini card: duality playing with itself, the pleasure of strategy, the bond between two who mirror each other. Before you move, step back and look at both faces of what you desire: the true choice is the one that makes you feel alive.'],
     ['VII', 'LE CHARIOT', 'El Carro',
      'La acción en el mundo. Un viaje que avanza con dos fuerzas opuestas tirando a la par. El movimiento es ahora; conduce sin soltar ninguna.',
      'Action in the world. A journey moving forward with two opposite forces pulling side by side. The movement is now; drive without letting go of either.'],
@@ -78,6 +78,7 @@
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
   /* Cartas con foto propia de Candadismo (número romano -> imagen) */
   var IMG = {
+    'VI': 'assets/img/tarot/vi.webp?v=1',
     'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
     'XVII': 'assets/img/tarot/xvii.webp?v=1'
