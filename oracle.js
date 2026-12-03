@@ -32,8 +32,8 @@
      'La crisis que ilumina. Camina hacia atrás, con la lámpara en alto, dejando atrás un ciclo. La sabiduría llega en soledad.',
      'The crisis that illuminates. He walks backwards, lamp raised, leaving a cycle behind. Wisdom arrives in solitude.'],
     ['X', 'LA ROUE DE FORTUNE', 'La Rueda de Fortuna',
-     'El final de un ciclo y el principio de otro. La rueda está detenida y espera una mano que la mueva. Acepta lo que sube y lo que baja.',
-     'The end of one cycle and the start of another. The wheel stands still, waiting for a hand to turn it. Accept what rises and what falls.'],
+     'El giro. Los dos platos giran bajo su mano como la rueda del Marsella, cuya manivela no sujeta nadie: aquí es ella quien la hace girar. Los relojes marcan el tiempo del Conejo Blanco, las cartas reparten la suerte y los conejos suben y bajan como las criaturas de la rueda. Como Alicia al caer por la madriguera, todo cambia de tamaño: las setas hacen crecer, el pelo se expande hasta los bordes y el mundo se queda pequeño. Un ciclo termina y otro empieza. No esperes a que la suerte gire sola: pon la mano y muévela tú.',
+     'The turn. The two decks spin beneath her hand like the Marseille wheel, whose crank no one is holding: here she is the one who turns it. The clocks keep the White Rabbit’s time, the cards deal out luck, and the rabbits climb and fall like the creatures on the wheel. Like Alice tumbling down the rabbit hole, everything changes size: the mushrooms make you grow, her hair spreads to the edges and the world becomes too small. One cycle ends and another begins. Do not wait for luck to turn on its own: put your hand on it and turn it yourself.'],
     ['XI', 'LA FORCE', 'La Fuerza',
      'Orgullo de raíz. Como en el escudo de Andalucía, la figura se sienta entre dos leones y ocupa el lugar de Hércules: no los vence, los acompaña. La fuerza nace de saber de dónde vienes y llevarlo encima sin pedir permiso. Instinto y tierra se vuelven una sola energía: un nuevo comienzo que se apoya en lo que ya eres.',
      'Pride in your roots. As on the Andalusian coat of arms, the figure sits between two lions in Hercules’ place: she doesn’t defeat them, she keeps them company. Strength is born from knowing where you come from and carrying it without asking permission. Instinct and land become one energy — a new beginning resting on what you already are.'],
@@ -41,8 +41,8 @@
      'La pausa voluntaria. Colgado del pie, con las manos ocultas, ve el mundo del revés. No hacer también es una forma de entrega profunda.',
      'The voluntary pause. Hanging by one foot, hands hidden, seeing the world upside down. Not acting is also a form of deep surrender.'],
     ['XIII', 'ARCANE SANS NOM', 'El Arcano sin nombre',
-     'La transformación radical. La guadaña siega lo muerto para que crezca lo nuevo. No es un final: es la limpieza que precede a la vida.',
-     'Radical transformation. The scythe mows down what is dead so the new can grow. Not an ending: the clearing that comes before life.'],
+     'La transformación. La figura yace en la arena con los ojos cerrados, y los peces que el mar ha devuelto se ordenan a su alrededor como una corona de rayos plateados: todavía brillan, aunque ya no respiran. Es el arcano que no tiene nombre: no anuncia una muerte, sino un final necesario, la limpieza que deja sitio a lo nuevo. Ella sigue entera en el centro. Deja ir lo que ya no respira: lo que termina aquí abona lo que está por nacer.',
+     'Transformation. The figure lies on the sand with her eyes closed, and the fish the sea has given back arrange themselves around her like a crown of silver rays: they still shine, though they no longer breathe. This is the arcanum with no name: it does not announce a death but a necessary ending, the cleansing that makes room for the new. She remains whole at the centre. Let go of what no longer breathes: what ends here feeds what is about to be born.'],
     ['XIIII', 'TEMPÉRANCE', 'Templanza',
      'La circulación. Un ángel pasa el agua de un vaso a otro sin derramarla. Sanación, protección, la mezcla justa de los opuestos.',
      'Circulation. An angel pours water from one vessel to another without spilling. Healing, protection, the right blend of opposites.'],
@@ -50,14 +50,14 @@
      'El deseo y lo oculto. Energía creativa enorme que viene de lo más profundo, con sus lazos y sus pactos. Mira de frente lo que te ata y lo que te enciende.',
      'Desire and the hidden. Enormous creative energy rising from the depths, with its bonds and pacts. Look straight at what binds you and what sets you alight.'],
     ['XVI', 'LA MAISON DIEU', 'La Casa Dios · La Torre',
-     'La expansión. Como Alicia en la casa del Conejo Blanco, la figura crece tanto que el espacio ya no la contiene: el pelo se derrama hasta los bordes, las setas que hacen crecer brotan a su alrededor, y los conejos, los relojes y las cartas giran como un mundo que ya se le queda pequeño. Es La Casa Dios, la Torre: no se derrumba por castigo, se abre porque lo que había dentro necesitaba salir. Crecer rompe las paredes que se habían quedado estrechas. No intentes volver a caber: lo que se rompe ahora te deja espacio para seguir creciendo.',
-     'Expansion. Like Alice in the White Rabbit’s house, the figure grows until the space can no longer hold her: her hair spills to the edges, the mushrooms that make you grow sprout all around, and the rabbits, clocks and cards spin like a world that has become too small for her. This is the House of God, the Tower: it does not fall as punishment, it opens because what was inside needed to get out. Growing breaks the walls that had become too narrow. Do not try to fit back in: what breaks now leaves you room to keep growing.'],
+     'La casa loca. La figura ya no cabe: las piernas salen por la ventana de la torre, las manos empujan las paredes, el cuerpo se estira de muro a muro por los pasillos. Dentro todo se desordena y se multiplica: pincha sobre la encimera, se baña vestida, se cruza con otras versiones de sí misma en el salón, y al fondo una pared se abre a una playa pintada. Es La Casa Dios: la torre no se derrumba por castigo, se abre porque lo que había dentro necesitaba salir. Creces tanto que rompes la casa. No intentes volver a caber: celebra la locura que te libera.',
+     'The mad house. The figure no longer fits: her legs come out through the tower window, her hands push against the walls, her body stretches from wall to wall along the corridors. Inside everything comes undone and multiplies: she DJs on the kitchen counter, bathes fully dressed, runs into other versions of herself in the living room, and at the back a wall opens onto a painted beach. This is the House of God, the Tower: it does not fall as punishment, it opens because what was inside needed to get out. You grow so much you break the house. Do not try to fit back in: celebrate the madness that sets you free.'],
     ['XVII', 'L’ÉTOILE', 'La Estrella',
      'Encontrar tu lugar en el mundo. Rodeada de cántaros, la figura deja que el agua corra sin retenerla: lo que guardaba vuelve a la tierra y la fecunda. Un pie en la fuente y otro en el aire, entregada al fluir. Generosidad, limpieza y una guía que brilla desde lejos.',
      'Finding your place in the world. Surrounded by jars, the figure lets the water run without holding it back: what she kept returns to the earth and makes it fertile. One foot in the fountain, the other in the air, surrendered to the flow. Generosity, cleansing and a guide shining from afar.'],
     ['XVIII', 'LA LUNE', 'La Luna',
-     'Lo receptivo y lo misterioso. Intuición, sueños, la noche que lo transforma todo. Hay algo que solo puede verse sin luz directa.',
-     'The receptive and the mysterious. Intuition, dreams, the night that transforms everything. Some things can only be seen without direct light.'],
+     'La intuición. Con los ojos vendados, la figura descansa sobre la tierra de noche mientras en el cielo la luna tapa al sol y solo queda un anillo de luz. No necesita ver para saber: lo que la guía ahora viene de dentro, del instinto, de los sueños, de lo que no tiene palabras. Las ramas se curvan sobre ella como un umbral. Es La Luna: lo oculto, lo receptivo, la noche que enseña lo que el día no muestra. Confía en lo que sientes aunque todavía no puedas verlo.',
+     'Intuition. Blindfolded, the figure rests on the ground at night while in the sky the moon covers the sun and only a ring of light remains. She does not need to see in order to know: what guides her now comes from within, from instinct, from dreams, from what has no words. The branches bend over her like a threshold. This is the Moon: the hidden, the receptive, the night that reveals what the day does not show. Trust what you feel even if you cannot see it yet.'],
     ['XVIIII', 'LE SOLEIL', 'El Sol',
      'El nuevo construir. Dos figuras se apoyan bajo una luz que lo baña todo. Calor, claridad, unión y un muro que se levanta juntos.',
      'Building anew. Two figures support each other beneath a light that bathes everything. Warmth, clarity, union, and a wall raised together.'],
@@ -85,10 +85,13 @@
     'XVII': 'assets/img/tarot/xvii.webp?v=1',
     'VII': 'assets/img/tarot/vii.webp?v=1',
     'XXI': 'assets/img/tarot/xxi.webp?v=1',
-    'XVI': 'assets/img/tarot/xvi.webp?v=1'
+    'XVI': 'assets/img/tarot/xvi.webp?v=2',
+    'X': 'assets/img/tarot/x.webp?v=1',
+    'XIII': 'assets/img/tarot/xiii.webp?v=1',
+    'XVIII': 'assets/img/tarot/xviii.webp?v=1'
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
-  var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1' };
+  var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1', 'XVI': 'assets/img/tarot/xvi.mp4?v=1' };
   var ALIAS = { 'I': 'AFILÁ' };
   function face(c) {
     var img = IMG[c[0]];
