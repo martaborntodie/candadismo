@@ -26,8 +26,8 @@
      'La voluntad en movimiento. En el Marsella, la figura del carro no lleva riendas: los caballos avanzan porque ella avanza. Aquí no hay carro, solo un caballo y un cuerpo sobre la nieve: tumbados juntos, montando a pelo, dejando huellas en un paisaje en blanco. Es la alianza entre el instinto y la voluntad; nada se doma a la fuerza, todo se conduce desde dentro. El frío no la detiene y el pelo le arde como fuego. El momento pide avanzar con decisión y abrir camino donde todavía no lo hay.',
      'Will in motion. In the Marseille deck the charioteer holds no reins: the horses move because she moves. Here there is no chariot, only a horse and a body in the snow: lying side by side, riding bareback, leaving tracks across a blank landscape. It is the alliance between instinct and will; nothing is tamed by force, everything is guided from within. The cold does not stop her and her hair burns like fire. The moment asks you to move forward with resolve and open a path where there is none yet.'],
     ['VIII', 'LA JUSTICE', 'La Justicia',
-     'El equilibrio perfecto. La balanza pesa y la espada corta lo que sobra. Recibes exactamente lo que das: ni más, ni menos.',
-     'Perfect balance. The scales weigh and the sword cuts what is excess. You receive exactly what you give: no more, no less.'],
+     'Hazlo tú misma. La figura se construye su propio cuerpo con lo que tiene a mano: un corsé de cartón ajustado a su medida, lazos y brazaletes de cinta plateada. No espera a que nadie la vista. Con las tijeras en la mano, como la espada de la Justicia, se corta el pelo: lo que sobra cae sobre la mesa entre recortes y rollos de cinta. Es la carta del equilibrio justo: darte exactamente lo que necesitas y soltar lo que ya no te corresponde. Un ciclo se cierra con un corte limpio. Lo que construyes con tus manos, aunque sea con materiales pobres, te sostiene.',
+     'Do it yourself. The figure builds her own body with whatever is at hand: a cardboard corset fitted to her measure, bows and cuffs of silver tape. She does not wait for anyone to dress her. Scissors in hand, like the sword of Justice, she cuts her own hair: what is left over falls onto the table among scraps and rolls of tape. This is the card of right balance: giving yourself exactly what you need and letting go of what no longer belongs to you. A cycle closes with a clean cut. What you build with your own hands, even from humble materials, holds you up.'],
     ['VIIII', 'L’HERMITE', 'El Ermitaño',
      'La crisis que ilumina. Camina hacia atrás, con la lámpara en alto, dejando atrás un ciclo. La sabiduría llega en soledad.',
      'The crisis that illuminates. He walks backwards, lamp raised, leaving a cycle behind. Wisdom arrives in solitude.'],
@@ -88,7 +88,8 @@
     'XVI': 'assets/img/tarot/xvi.webp?v=2',
     'X': 'assets/img/tarot/x.webp?v=1',
     'XIII': 'assets/img/tarot/xiii.webp?v=1',
-    'XVIII': 'assets/img/tarot/xviii.webp?v=1'
+    'XVIII': 'assets/img/tarot/xviii.webp?v=1',
+    'VIII': 'assets/img/tarot/viii.webp?v=1'
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
   var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1', 'XVI': 'assets/img/tarot/xvi.mp4?v=1' };
