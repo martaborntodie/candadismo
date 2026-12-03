@@ -845,23 +845,21 @@ body { padding-top: var(--ph); }
 .tc__front.has-img .tc__num { font-size: clamp(14px, 1.55vw, 22px); }
 .tc__front.has-img .tc__name { font-size: clamp(9px, .95vw, 13px); padding-top: 3px; }
 
-/* Cursor: espada plateada (solo con ratón) + estela de notas musicales plateadas (cursor.js) */
+/* Cursor: flecha plateada con la punta afilada (solo con ratón) */
 @media (hover: hover) and (pointer: fine) {
   html, body, * {
-    cursor: url(assets/img/cursor-sword.png) 2 2, auto !important;
-    cursor: -webkit-image-set(url(assets/img/cursor-sword.png) 1x, url(assets/img/cursor-sword@2x.png) 2x) 2 2, auto !important;
-  }
-  a, a *, button, button *, [role="button"], summary, label, .tile, .tile *, .door, .door *, .drag, .drag *, .die, .tc--deck, .tc--deck *, .crew-link, .crew-link *, .pl-bar {
-    cursor: url(assets/img/cursor-sword-hot.png) 2 2, pointer !important;
-    cursor: -webkit-image-set(url(assets/img/cursor-sword-hot.png) 1x, url(assets/img/cursor-sword-hot@2x.png) 2x) 2 2, pointer !important;
+    cursor: url(assets/img/cursor-arrow.png) 1 1, auto !important;
+    cursor: -webkit-image-set(url(assets/img/cursor-arrow.png) 1x, url(assets/img/cursor-arrow@2x.png) 2x) 1 1, auto !important;
   }
 }
-.note-trail { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
-.note-trail .note { position: absolute; transform: translate(-50%, -50%); opacity: 0; animation: note-fly 1.6s ease-out forwards; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.6)) drop-shadow(0 0 3px rgba(255,255,255,.55)); will-change: transform, opacity; }
-.note-trail .note svg { display: block; width: 100%; height: 100%; overflow: visible; }
-@keyframes note-fly {
-  0%   { opacity: 0; transform: translate(-50%, -50%) scale(.4) rotate(0deg); }
-  15%  { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(var(--r)); }
-  70%  { opacity: .9; }
-  100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 56px)) scale(.8) rotate(calc(var(--r) * 2)); }
-}
+
+/* Baraja de 23 cartas (22 arcanos + carta propia): 12 columnas en escritorio */
+@media (min-width: 1101px) { .or-deck { grid-template-columns: repeat(12, minmax(0, 92px)); } }
+.or-read__text a { color: inherit; text-decoration: underline; text-decoration-color: rgba(255,255,255,.45); text-underline-offset: 3px; transition: text-decoration-color .2s; }
+.or-read__text a:hover { text-decoration-color: currentColor; }
+
+/* Baraja con cartas propias: filas centradas sea cual sea el número de cartas */
+.or-deck { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; max-width: 1300px; margin: 0 auto 30px; padding: 0; }
+.or-deck .tc--deck { flex: 0 0 auto; width: 86px; margin-left: 0; }
+@media (max-width: 1100px) { .or-deck { gap: 10px; } .or-deck .tc--deck { width: calc((100% - 8 * 10px) / 9); } }
+@media (max-width: 860px) { .or-deck { gap: 6px; } .or-deck .tc--deck { width: calc((100% - 4 * 6px) / 5); } }
