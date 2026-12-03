@@ -23,8 +23,8 @@
      'La elección. Dos miradas casi idénticas observan desde detrás de una reja: todavía no juegan, miran el tablero desde fuera. Cada pieza blanca tiene su sombra negra. Es la carta de Géminis: la dualidad que juega consigo misma, el placer de la estrategia, el vínculo entre dos que se reflejan. Antes de mover, toma distancia y mira las dos caras de lo que deseas: la elección verdadera es la que te hace sentir viva.',
      'The choice. Two almost identical gazes watch from behind a railing: they aren’t playing yet, they look at the board from outside. Every white piece has its black shadow. This is the Gemini card: duality playing with itself, the pleasure of strategy, the bond between two who mirror each other. Before you move, step back and look at both faces of what you desire: the true choice is the one that makes you feel alive.'],
     ['VII', 'LE CHARIOT', 'El Carro',
-     'La acción en el mundo. Un viaje que avanza con dos fuerzas opuestas tirando a la par. El movimiento es ahora; conduce sin soltar ninguna.',
-     'Action in the world. A journey moving forward with two opposite forces pulling side by side. The movement is now; drive without letting go of either.'],
+     'La voluntad en movimiento. En el Marsella, la figura del carro no lleva riendas: los caballos avanzan porque ella avanza. Aquí no hay carro, solo un caballo y un cuerpo sobre la nieve: tumbados juntos, montando a pelo, dejando huellas en un paisaje en blanco. Es la alianza entre el instinto y la voluntad; nada se doma a la fuerza, todo se conduce desde dentro. El frío no la detiene y el pelo le arde como fuego. El momento pide avanzar con decisión y abrir camino donde todavía no lo hay.',
+     'Will in motion. In the Marseille deck the charioteer holds no reins: the horses move because she moves. Here there is no chariot, only a horse and a body in the snow: lying side by side, riding bareback, leaving tracks across a blank landscape. It is the alliance between instinct and will; nothing is tamed by force, everything is guided from within. The cold does not stop her and her hair burns like fire. The moment asks you to move forward with resolve and open a path where there is none yet.'],
     ['VIII', 'LA JUSTICE', 'La Justicia',
      'El equilibrio perfecto. La balanza pesa y la espada corta lo que sobra. Recibes exactamente lo que das: ni más, ni menos.',
      'Perfect balance. The scales weigh and the sword cuts what is excess. You receive exactly what you give: no more, no less.'],
@@ -82,14 +82,18 @@
     'VI': 'assets/img/tarot/vi.webp?v=1',
     'I': 'assets/img/tarot/i.webp?v=1',
     'XI': 'assets/img/tarot/xi.webp?v=1',
-    'XVII': 'assets/img/tarot/xvii.webp?v=1'
+    'XVII': 'assets/img/tarot/xvii.webp?v=1',
+    'VII': 'assets/img/tarot/vii.webp?v=1'
   };
+  /* Cartas con vídeo (el webp de IMG hace de póster) */
+  var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1' };
   var ALIAS = { 'I': 'AFILÁ' };
   function face(c) {
     var img = IMG[c[0]];
     if (img) {
       return '<div class="tc__face tc__front has-img"><span class="tc__num">' + c[0] + '</span>' +
-        '<span class="tc__img"><img src="' + img + '" alt="' + c[2] + '" draggable="false"></span>' +
+        '<span class="tc__img"><img src="' + img + '" alt="' + c[2] + '" draggable="false">' +
+        (VID[c[0]] ? '<video src="' + VID[c[0]] + '" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>' : '') + '</span>' +
         '<span class="tc__name">' + c[1] + (ALIAS[c[0]] ? '<small class="tc__alias">' + ALIAS[c[0]] + '</small>' : '') + '</span></div>';
     }
     return '<div class="tc__face tc__front"><span class="tc__num">' + c[0] + '</span>' +
@@ -130,6 +134,8 @@
       holder.innerHTML = '<div class="tc tc--big"><div class="tc__inner">' + '<div class="tc__face tc__back"></div>' + face(c) + '</div></div>';
       slots[k].classList.add('is-filled');
       setTimeout(function () { holder.querySelector('.tc').classList.add('is-flipped'); }, 60);
+      var v = holder.querySelector('video');
+      if (v) { v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
       if (picked.length === 3) setTimeout(read, 900);
     }
     function read() {
