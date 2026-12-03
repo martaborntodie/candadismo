@@ -49,9 +49,9 @@
     ['XV', 'LE DIABLE', 'El Diablo',
      'El deseo y lo oculto. Energía creativa enorme que viene de lo más profundo, con sus lazos y sus pactos. Mira de frente lo que te ata y lo que te enciende.',
      'Desire and the hidden. Enormous creative energy rising from the depths, with its bonds and pacts. Look straight at what binds you and what sets you alight.'],
-    ['XVI', 'LA MAISON DIEU', 'La Casa Dios',
-     'La apertura. La torre se abre por arriba y lo encerrado sale a la luz. Una liberación repentina, una fiesta, un estallido de verdad.',
-     'The opening. The tower breaks open at the top and what was locked inside comes into the light. A sudden release, a celebration, an outburst of truth.'],
+    ['XVI', 'LA MAISON DIEU', 'La Casa Dios · La Torre',
+     'La expansión. Como Alicia en la casa del Conejo Blanco, la figura crece tanto que el espacio ya no la contiene: el pelo se derrama hasta los bordes, las setas que hacen crecer brotan a su alrededor, y los conejos, los relojes y las cartas giran como un mundo que ya se le queda pequeño. Es La Casa Dios, la Torre: no se derrumba por castigo, se abre porque lo que había dentro necesitaba salir. Crecer rompe las paredes que se habían quedado estrechas. No intentes volver a caber: lo que se rompe ahora te deja espacio para seguir creciendo.',
+     'Expansion. Like Alice in the White Rabbit’s house, the figure grows until the space can no longer hold her: her hair spills to the edges, the mushrooms that make you grow sprout all around, and the rabbits, clocks and cards spin like a world that has become too small for her. This is the House of God, the Tower: it does not fall as punishment, it opens because what was inside needed to get out. Growing breaks the walls that had become too narrow. Do not try to fit back in: what breaks now leaves you room to keep growing.'],
     ['XVII', 'L’ÉTOILE', 'La Estrella',
      'Encontrar tu lugar en el mundo. Rodeada de cántaros, la figura deja que el agua corra sin retenerla: lo que guardaba vuelve a la tierra y la fecunda. Un pie en la fuente y otro en el aire, entregada al fluir. Generosidad, limpieza y una guía que brilla desde lejos.',
      'Finding your place in the world. Surrounded by jars, the figure lets the water run without holding it back: what she kept returns to the earth and makes it fertile. One foot in the fountain, the other in the air, surrendered to the flow. Generosity, cleansing and a guide shining from afar.'],
@@ -84,7 +84,8 @@
     'XI': 'assets/img/tarot/xi.webp?v=1',
     'XVII': 'assets/img/tarot/xvii.webp?v=1',
     'VII': 'assets/img/tarot/vii.webp?v=1',
-    'XXI': 'assets/img/tarot/xxi.webp?v=1'
+    'XXI': 'assets/img/tarot/xxi.webp?v=1',
+    'XVI': 'assets/img/tarot/xvi.webp?v=1'
   };
   /* Cartas con vídeo (el webp de IMG hace de póster) */
   var VID = { 'VII': 'assets/img/tarot/vii.mp4?v=1' };
