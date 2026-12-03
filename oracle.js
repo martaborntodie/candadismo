@@ -35,8 +35,8 @@
      'El final de un ciclo y el principio de otro. La rueda está detenida y espera una mano que la mueva. Acepta lo que sube y lo que baja.',
      'The end of one cycle and the start of another. The wheel stands still, waiting for a hand to turn it. Accept what rises and what falls.'],
     ['XI', 'LA FORCE', 'La Fuerza',
-     'El nuevo comienzo desde el cuerpo. La fuerza no doma con violencia: dialoga con el animal interior. Lo instintivo se vuelve energía creativa.',
-     'A new beginning from the body. Strength doesn’t tame with violence: it converses with the inner animal. Instinct becomes creative energy.'],
+     'Orgullo de raíz. Como en el escudo de Andalucía, la figura se sienta entre dos leones y ocupa el lugar de Hércules: no los vence, los acompaña. La fuerza nace de saber de dónde vienes y llevarlo encima sin pedir permiso. Instinto y tierra se vuelven una sola energía: un nuevo comienzo que se apoya en lo que ya eres.',
+     'Pride in your roots. As on the Andalusian coat of arms, the figure sits between two lions in Hercules’ place: she doesn’t defeat them, she keeps them company. Strength is born from knowing where you come from and carrying it without asking permission. Instinct and land become one energy — a new beginning resting on what you already are.'],
     ['XII', 'LE PENDU', 'El Colgado',
      'La pausa voluntaria. Colgado del pie, con las manos ocultas, ve el mundo del revés. No hacer también es una forma de entrega profunda.',
      'The voluntary pause. Hanging by one foot, hands hidden, seeing the world upside down. Not acting is also a form of deep surrender.'],
@@ -53,8 +53,8 @@
      'La apertura. La torre se abre por arriba y lo encerrado sale a la luz. Una liberación repentina, una fiesta, un estallido de verdad.',
      'The opening. The tower breaks open at the top and what was locked inside comes into the light. A sudden release, a celebration, an outburst of truth.'],
     ['XVII', 'L’ÉTOILE', 'La Estrella',
-     'Encontrar tu lugar en el mundo. Desnuda, vierte lo que tiene en la tierra y en el río. Generosidad, confianza, una guía que brilla desde lejos.',
-     'Finding your place in the world. Naked, she pours what she holds into the earth and the river. Generosity, trust, a guide shining from afar.'],
+     'Encontrar tu lugar en el mundo. Rodeada de cántaros, la figura deja que el agua corra sin retenerla: lo que guardaba vuelve a la tierra y la fecunda. Un pie en la fuente y otro en el aire, entregada al fluir. Generosidad, limpieza y una guía que brilla desde lejos.',
+     'Finding your place in the world. Surrounded by jars, the figure lets the water run without holding it back: what she kept returns to the earth and makes it fertile. One foot in the fountain, the other in the air, surrendered to the flow. Generosity, cleansing and a guide shining from afar.'],
     ['XVIII', 'LA LUNE', 'La Luna',
      'Lo receptivo y lo misterioso. Intuición, sueños, la noche que lo transforma todo. Hay algo que solo puede verse sin luz directa.',
      'The receptive and the mysterious. Intuition, dreams, the night that transforms everything. Some things can only be seen without direct light.'],
@@ -76,13 +76,25 @@
 
   function lang() { return document.documentElement.getAttribute('data-lang') === 'es' ? 1 : 0; }
   function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  /* Cartas con foto propia de Candadismo (número romano -> imagen) */
+  var IMG = {
+    'XI': 'assets/img/tarot/xi.webp?v=1',
+    'XVII': 'assets/img/tarot/xvii.webp?v=1'
+  };
   function face(c) {
+    var img = IMG[c[0]];
+    if (img) {
+      return '<div class="tc__face tc__front has-img"><span class="tc__num">' + c[0] + '</span>' +
+        '<span class="tc__img"><img src="' + img + '" alt="' + c[2] + '" draggable="false"></span>' +
+        '<span class="tc__name">' + c[1] + '</span></div>';
+    }
     return '<div class="tc__face tc__front"><span class="tc__num">' + c[0] + '</span>' +
       '<span class="tc__orn" aria-hidden="true">✶</span>' +
       '<span class="tc__name">' + c[1] + '</span></div>';
   }
 
   window.initOracle = function () {
+    Object.keys(IMG).forEach(function (k) { var im = new Image(); im.src = IMG[k]; });
     var root = document.getElementById('oraculo');
     if (!root) return;
     var deckEl = root.querySelector('.or-deck'), slots = root.querySelectorAll('.or-slot'),
@@ -99,7 +111,7 @@
       deckEl.innerHTML = '';
       shuffle(C.map(function (_, i) { return i; })).forEach(function (idx, n) {
         var b = document.createElement('button');
-        b.type = 'button'; b.className = 'tc tc--deck'; b.style.setProperty('--n', n);
+        b.type = 'button'; b.className = 'tc tc--deck'; b.style.setProperty('--n', n); b.setAttribute('data-card', C[idx][0]);
         b.setAttribute('aria-label', 'Carta ' + (n + 1));
         b.innerHTML = '<div class="tc__face tc__back"></div>';
         b.addEventListener('click', function () { pick(b, idx); });
