@@ -863,3 +863,6 @@ body { padding-top: var(--ph); }
 .or-deck .tc--deck { flex: 0 0 auto; width: 86px; margin-left: 0; }
 @media (max-width: 1100px) { .or-deck { gap: 10px; } .or-deck .tc--deck { width: calc((100% - 8 * 10px) / 9); } }
 @media (max-width: 860px) { .or-deck { gap: 6px; } .or-deck .tc--deck { width: calc((100% - 4 * 6px) / 5); } }
+/* Arcano XIII sin nombre: cartucho vacío como en el Marsella */
+.tc__name.is-empty { border-top-color: transparent; }
+.or-read__title + .or-read__text { margin-top: 14px; }

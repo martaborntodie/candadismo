@@ -40,7 +40,7 @@
     ['XII', 'LE PENDU', 'El Colgado',
      'La inversión. Colgada boca abajo frente a una iglesia de piedra en llamas, la figura mira de frente mientras el dinero sale volando entre chispas. El Colgado ve el mundo del revés, y por eso lo ve de verdad: lo que todos persiguen arde y se dispersa, y ella no hace nada por atraparlo. Es la pausa voluntaria, la entrega, el sacrificio que libera. Dale la vuelta a lo que creías importante: desde abajo, todo se ordena distinto.',
      'Inversion. Hanging upside down in front of a burning stone church, the figure looks straight ahead while money flies off among the sparks. The Hanged Man sees the world the wrong way up, and that is why he sees it truly: what everyone chases burns and scatters, and she makes no move to catch it. This is the chosen pause, surrender, the sacrifice that sets free. Turn what you thought mattered upside down: from below, everything falls into a different order.'],
-    ['XIII', 'ARCANE SANS NOM', 'El Arcano sin nombre',
+    ['XIII', '', '',
      'La transformación. La figura yace en la arena con los ojos cerrados, y los peces que el mar ha devuelto se ordenan a su alrededor como una corona de rayos plateados: todavía brillan, aunque ya no respiran. Es el arcano que no tiene nombre: no anuncia una muerte, sino un final necesario, la limpieza que deja sitio a lo nuevo. Ella sigue entera en el centro. Deja ir lo que ya no respira: lo que termina aquí abona lo que está por nacer.',
      'Transformation. The figure lies on the sand with her eyes closed, and the fish the sea has given back arrange themselves around her like a crown of silver rays: they still shine, though they no longer breathe. This is the arcanum with no name: it does not announce a death but a necessary ending, the cleansing that makes room for the new. She remains whole at the centre. Let go of what no longer breathes: what ends here feeds what is about to be born.'],
     ['XIIII', 'TEMPÉRANCE', 'Templanza',
@@ -165,9 +165,10 @@
   function face(c, v) {
     if (v && v.img) {
       return '<div class="tc__face tc__front has-img"><span class="tc__num">' + c[0] + '</span>' +
-        '<span class="tc__img"><img src="' + v.img + '" alt="' + v.name + '" draggable="false">' +
+        '<span class="tc__img"><img src="' + v.img + '" alt="' + (v.name || c[0]) + '" draggable="false">' +
         (v.vid ? '<video src="' + v.vid + '" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>' : '') + '</span>' +
-        '<span class="tc__name">' + c[1] + (v.alias ? '<small class="tc__alias">' + v.alias + '</small>' : '') + '</span></div>';
+        (c[1] ? '<span class="tc__name">' + c[1] + (v.alias ? '<small class="tc__alias">' + v.alias + '</small>' : '') + '</span>'
+              : '<span class="tc__name is-empty" aria-hidden="true">&nbsp;</span>') + '</div>';
     }
     return '<div class="tc__face tc__front"><span class="tc__num">' + c[0] + '</span>' +
       '<span class="tc__orn" aria-hidden="true">✶</span>' +
@@ -221,8 +222,8 @@
       readEl.innerHTML = picked.map(function (p, k) {
         var c = C[p.i], v = p.v;
         return '<article class="or-read"><p class="mono or-read__pos">' + POS[k][L ? 0 : 1] + '</p>' +
-          '<h3 class="display or-read__title">' + c[0] + ' · ' + c[1] + '</h3>' +
-          '<p class="or-read__es-name">' + v.name + '</p>' +
+          '<h3 class="display or-read__title">' + c[0] + (c[1] ? ' · ' + c[1] : '') + '</h3>' +
+          (v.name ? '<p class="or-read__es-name">' + v.name + '</p>' : '') +
           '<p class="or-read__text">' + (L ? v.es : v.en) + '</p></article>';
       }).join('');
       readEl.classList.add('is-on'); againBtn.hidden = false; hint.hidden = true; root.classList.add('is-read');
