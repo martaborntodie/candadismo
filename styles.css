@@ -866,3 +866,13 @@ body { padding-top: var(--ph); }
 /* Arcano XIII sin nombre: cartucho vacío como en el Marsella */
 .tc__name.is-empty { border-top-color: transparent; }
 .or-read__title + .or-read__text { margin-top: 14px; }
+
+/* Lectura personalizada según la posición + mensaje final de la tirada */
+.or-read__msg { font-size: 16px; line-height: 1.55; color: #eef0f2; font-style: italic; margin: 2px 0 12px; padding-left: 12px; border-left: 2px solid rgba(220,224,229,.55); }
+.or-sum { margin-top: 6px; padding: 18px 20px 20px; border: 1px solid #3a3d42; border-radius: 10px; background: linear-gradient(135deg, rgba(255,255,255,.07), rgba(255,255,255,.02) 55%, rgba(255,255,255,.06)); }
+.or-sum .or-read__pos { color: #a7acb3; }
+.or-sum__text { font-size: 17px; line-height: 1.6; color: #eef0f2; margin: 10px 0 12px; }
+.or-sum__adv { font-size: 15px; line-height: 1.55; color: #c9ccd1; }
+.or-sum__adv b { color: #fff; font-weight: 600; }
+.or-sum__adv span { display: block; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: #a7acb3; margin-bottom: 4px; }
+.or-sum__adv b { display: block; font-size: 18px; line-height: 1.4; }

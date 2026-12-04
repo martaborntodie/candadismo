@@ -155,6 +155,221 @@
         en: 'What has to come out. Her skin silver like moonlight, the figure leans back on the rocks and looks aside, alert to something only she can sense. The Moon is magnetism, intuition, what moves inside before it has a name. One leg twists and tangles in ribbons, like a path that does not run straight: what is coming does not follow logic, it follows instinct. Between the stones a green plant pushes up and out. Let out what you carry inside, even if you do not yet know what shape it has.' }
     ]
   };
+  /* Lectura según la posición (fue / es / se abre) + esencia y consejo para el mensaje final */
+  var MSG = {
+    '0': { e: ['la libertad de lanzarte a lo desconocido', 'the freedom to leap into the unknown'],
+      p: [['Hubo un salto al vacío: te fuiste sin mapa y esa locura sagrada te trajo hasta aquí.',
+           'Ahora te toca moverte: no necesitas certezas, necesitas confiar en el vuelo.',
+           'Se abre un viaje, real o interior: algo te invita a lanzarte sin saber exactamente adónde.'],
+          ['There was a leap into the void: you set off without a map, and that sacred madness brought you here.',
+           'Right now it is time to move: you do not need certainty, you need to trust the flight.',
+           'A journey opens, outward or inward: something invites you to leap without knowing exactly where.']],
+      a: ['Lánzate: el camino aparece al caminarlo.', 'Leap: the path appears as you walk it.'] },
+    'I': { e: ['la intuición que atrae lo que deseas', 'the intuition that draws in what you desire'],
+      p: [['Empezaste algo con lo poco que tenías y lo atrajiste con pura intuición: esa fuerza sigue contigo.',
+           'Ahora lo tienes todo sobre la mesa: confía en tu intuición y empieza ya con lo que tienes.',
+           'Llega un tiempo magnético: lo que deseas empezará a responderte en cuanto des el primer paso.'],
+          ['You started something with very little and drew it in through pure intuition: that power is still with you.',
+           'Right now everything is on the table: trust your intuition and begin with what you have.',
+           'A magnetic time is coming: what you desire will start to answer you as soon as you take the first step.']],
+      a: ['Empieza hoy con lo que tienes.', 'Begin today with what you have.'] },
+    'II': { e: ['la paciencia de lo que se gesta en silencio', 'the patience of what grows in silence'],
+      p: [['Hubo un tiempo de silencio y espera en el que algo se fue formando dentro de ti.',
+           'Ahora algo se está incubando: no lo enseñes todavía, protégelo y deja que madure.',
+           'Se abre un periodo de gestación: lo que siembres en silencio nacerá a su tiempo.'],
+          ['There was a time of silence and waiting in which something slowly took shape inside you.',
+           'Something is incubating right now: do not show it yet, protect it and let it ripen.',
+           'A period of gestation opens: what you sow in silence will be born in its own time.']],
+      a: ['No tengas prisa: lo que guardas está creciendo.', 'Do not hurry: what you are keeping is growing.'] },
+    'III': { e: ['la creación que se desborda', 'creation overflowing'],
+      p: [['Viviste una explosión creativa: ideas, deseo y energía que te hicieron crecer sin pedir permiso.',
+           'Ahora estás en plena floración: crea, seduce y deja que tus ideas se multipliquen.',
+           'Llega una etapa fértil: lo que empieces ahora tiene fuerza para crecer y dar fruto.'],
+          ['You lived through a creative explosion: ideas, desire and energy that made you grow without asking permission.',
+           'Right now you are in full bloom: create, seduce and let your ideas multiply.',
+           'A fertile stage is coming: whatever you begin now has the strength to grow and bear fruit.']],
+      a: ['Crea sin pedir permiso.', 'Create without asking permission.'] },
+    'IIII': { e: ['la fuerza de construirte con tus propias manos', 'the strength of building yourself with your own hands'],
+      p: [['Te construiste con lo que tenías a mano: esa base hecha por ti es la que hoy te sostiene.',
+           'Ahora te toca levantar tu propia estructura: hazlo tú misma, aunque sea con materiales pobres.',
+           'Se abre un nuevo ciclo que empieza con un corte: suelta lo que no te sirve y construye a tu medida.'],
+          ['You built yourself from whatever was at hand: that self-made base is what holds you up today.',
+           'Now it is time to raise your own structure: do it yourself, even from humble materials.',
+           'A new cycle opens with a cut: let go of what no longer serves you and build to your own measure.']],
+      a: ['Hazlo tú misma: lo que levantas es tuyo.', 'Do it yourself: what you raise is yours.'] },
+    'V': { e: ['la exposición al mundo y el saber compartido', 'exposure to the world and shared knowledge'],
+      p: [['Compartiste lo que sabías y alguien se acercó a escucharte: esa compañía dejó huella.',
+           'Ahora es momento de mostrarte: enseña lo que sabes y deja que otros se acerquen.',
+           'Se abre una etapa de exposición: tu forma de transmitir reunirá a gente afín a tu alrededor.'],
+          ['You shared what you knew and someone came close to listen: that company left its mark.',
+           'Now is the moment to show yourself: teach what you know and let others come close.',
+           'A stage of exposure opens: your way of passing things on will gather like-minded people around you.']],
+      a: ['Comparte lo que sabes: no estás sola.', 'Share what you know: you are not alone.'] },
+    'VI': { e: ['la elección entre dos caminos', 'the choice between two paths'],
+      p: [['Hubo una elección entre dos caminos, y mirarla desde fuera te ayudó a decidir.',
+           'Ahora estás ante una elección: mira las dos caras del tablero antes de mover ficha.',
+           'Se acerca una decisión importante: elige lo que te haga sentir viva, no lo que toca.'],
+          ['There was a choice between two paths, and seeing it from outside helped you decide.',
+           'Right now you face a choice: look at both sides of the board before making your move.',
+           'An important decision is coming: choose what makes you feel alive, not what is expected.']],
+      a: ['Elige lo que te haga sentir viva.', 'Choose what makes you feel alive.'] },
+    'VII': { e: ['la voluntad que avanza', 'will moving forward'],
+      p: [['Avanzaste con decisión donde no había camino, y esa voluntad te trajo hasta aquí.',
+           'Ahora toca avanzar: guía tu fuerza desde dentro, sin riendas y sin miedo al frío.',
+           'Se abre un avance: un tiempo de movimiento en el que abrirás camino donde aún no lo hay.'],
+          ['You moved forward with resolve where there was no path, and that will brought you here.',
+           'Now is the time to move forward: guide your strength from within, without reins and without fear of the cold.',
+           'A breakthrough opens: a time of movement in which you will open paths where there are none yet.']],
+      a: ['Avanza con decisión.', 'Move forward with resolve.'] },
+    'VIII': { e: ['el orgullo de raíz y el lugar que te corresponde', 'pride in your roots and the place you deserve'],
+      p: [['Reconocer de dónde vienes te dio un lugar firme: tus raíces fueron tu trono.',
+           'Ahora te toca ocupar tu sitio: equilibrio, claridad y nada de pedir permiso.',
+           'Se acerca un tiempo de justicia: recibirás lo que te corresponde si te sientas en tu lugar.'],
+          ['Recognising where you come from gave you solid ground: your roots were your throne.',
+           'Now it is time to take your seat: balance, clarity and no asking for permission.',
+           'A time of justice is coming: you will receive what you deserve if you take your place.']],
+      a: ['Siéntate en tu sitio sin pedir permiso.', 'Take your seat without asking permission.'] },
+    'VIIII': { e: ['el recogimiento que atrae energías afines', 'the retreat that draws in kindred energies'],
+      p: [['Hubo un tiempo de encierro en el que aprendiste a escucharte, y eso atrajo a quien vibraba como tú.',
+           'Ahora te hace falta recogerte: aléjate del ruido y escúchate con claridad.',
+           'Se abre una etapa de introspección: al estar contigo atraerás energías compatibles con la tuya.'],
+          ['There was a time of seclusion in which you learned to listen to yourself, and it drew in those who vibrate like you.',
+           'Right now you need to withdraw: step away from the noise and listen to yourself clearly.',
+           'A stage of introspection opens: by being with yourself you will attract energies compatible with yours.']],
+      a: ['Escúchate: lo que es para ti te encontrará.', 'Listen to yourself: what is meant for you will find you.'] },
+    'X': { e: ['el giro de la suerte', 'the turn of fortune'],
+      p: [['La rueda giró y todo cambió de tamaño: aquel cambio de ciclo te trajo hasta aquí.',
+           'Ahora la rueda está girando: pon la mano y muévela tú, no esperes a que la suerte decida.',
+           'Se acerca un giro: un ciclo termina y otro empieza, y la suerte se puede provocar.'],
+          ['The wheel turned and everything changed size: that change of cycle brought you here.',
+           'The wheel is turning right now: put your hand on it and turn it yourself, do not wait for luck to decide.',
+           'A turn is coming: one cycle ends and another begins, and luck can be provoked.']],
+      a: ['Pon la mano en la rueda y muévela tú.', 'Put your hand on the wheel and turn it yourself.'] },
+    'XI': { e: ['la fuerza de amar tu rareza', 'the strength to love your strangeness'],
+      p: [['Aprendiste a sostener tu rareza con calma, y esa diferencia se convirtió en tu poder.',
+           'Ahora te toca amar lo que te hace distinta: no lo escondas, es justo lo que te hace brillar.',
+           'Se abre un tiempo en el que lo oculto sale a la luz: tu rareza será tu mayor fuerza.'],
+          ['You learned to hold your strangeness with calm, and that difference became your power.',
+           'Now it is time to love what makes you different: do not hide it, it is exactly what makes you shine.',
+           'A time opens in which hidden things come to light: your strangeness will be your greatest strength.']],
+      a: ['Ama tu rareza y no la escondas.', 'Love your strangeness and do not hide it.'] },
+    'XII': { e: ['la pausa que cambia la mirada', 'the pause that changes your view'],
+      p: [['Hubo una pausa obligada que te dio la vuelta: ver las cosas del revés te enseñó qué importaba.',
+           'Ahora no es momento de forzar: suelta el control y mira la situación desde otro ángulo.',
+           'Se acerca una pausa necesaria: algo madurará mientras esperas, y lo verás todo distinto.'],
+          ['There was an enforced pause that turned you upside down: seeing things the wrong way up taught you what mattered.',
+           'This is not the time to force things: let go of control and look at the situation from another angle.',
+           'A necessary pause is coming: something will ripen while you wait, and you will see everything differently.']],
+      a: ['Suelta el control y cambia el ángulo.', 'Let go of control and change your angle.'] },
+    'XIII': { e: ['la transformación profunda', 'deep transformation'],
+      p: [['Algo terminó y lo dejaste ir: aquel final necesario limpió el terreno para lo que eres ahora.',
+           'Ahora estás en plena transformación: deja ir lo que ya no respira, aunque todavía brille.',
+           'Se abre un cambio profundo: un final que, lejos de ser una amenaza, abona lo que está por nacer.'],
+          ['Something ended and you let it go: that necessary ending cleared the ground for who you are now.',
+           'You are in the middle of a transformation: let go of what no longer breathes, even if it still shines.',
+           'A deep change opens: an ending that, far from being a threat, feeds what is about to be born.']],
+      a: ['Deja ir lo que ya no respira.', 'Let go of what no longer breathes.'] },
+    'XIIII': { e: ['la calma y tu toque personal', 'calm and your personal touch'],
+      p: [['Encontraste la medida justa con calma, y le pusiste tu esencia a lo que creabas.',
+           'Ahora te toca ir despacio: mezcla con paciencia y ponle tu sello a todo lo que tocas.',
+           'Se acerca un tiempo sereno y luminoso: tus creaciones llevarán tu marca más personal.'],
+          ['You found the right measure calmly, and put your essence into what you were creating.',
+           'Now it is time to go slowly: blend with patience and put your mark on everything you touch.',
+           'A serene, luminous time is coming: your creations will carry your most personal mark.']],
+      a: ['Hazlo con calma y ponle tu esencia.', 'Do it calmly and put your essence into it.'] },
+    'XV': { e: ['la fuerza del deseo y sus lazos', 'the power of desire and its ties'],
+      p: [['El deseo te ató con fuerza a algo: aquella pasión te dio energía y también te enseñó qué te sujeta.',
+           'Ahora mira qué te ata: esa pasión puede ser tu prisión o tu motor.',
+           'Se acerca un tiempo intenso de deseo y creatividad: úsalo sin dejar que te posea.'],
+          ['Desire tied you strongly to something: that passion gave you energy and also showed you what holds you.',
+           'Right now, look at what ties you: that passion can be your prison or your engine.',
+           'An intense time of desire and creativity is coming: use it without letting it own you.']],
+      a: ['Mira qué te ata y conviértelo en fuerza.', 'Look at what ties you and turn it into strength.'] },
+    'XVI': { e: ['la expansión que rompe las paredes', 'the expansion that breaks the walls'],
+      p: [['Creciste tanto que rompiste la casa: aquella ruptura te liberó.',
+           'Ahora algo se te queda pequeño: no intentes volver a caber, deja que las paredes cedan.',
+           'Se acerca una liberación repentina: lo que se rompa dejará salir lo que necesitaba salir.'],
+          ['You grew so much you broke the house: that rupture set you free.',
+           'Something is becoming too small for you right now: do not try to fit back in, let the walls give way.',
+           'A sudden release is coming: whatever breaks will let out what needed to get out.']],
+      a: ['No intentes volver a caber.', 'Do not try to fit back in.'] },
+    'XVII': { e: ['el fluir que te lleva a tu lugar', 'the flow that leads you to your place'],
+      p: [['Dejaste correr lo que guardabas y eso te ayudó a encontrar tu lugar en el mundo.',
+           'Ahora te toca fluir: suelta sin retener y deja que tu guía brille aunque esté lejos.',
+           'Se abre un tiempo de esperanza: estás cerca de encontrar tu lugar en el mundo.'],
+          ['You let what you were holding flow, and it helped you find your place in the world.',
+           'Now it is time to flow: let go without holding back and let your guide shine even from afar.',
+           'A time of hope opens: you are close to finding your place in the world.']],
+      a: ['Fluye y confía en tu estrella.', 'Flow and trust your star.'] },
+    'XVIII': { e: ['la intuición que ve en la oscuridad', 'the intuition that sees in the dark'],
+      p: [['Atravesaste un tiempo a oscuras guiada solo por la intuición, y no te equivocaste.',
+           'Ahora no todo se ve claro: confía en lo que sientes aunque todavía no puedas verlo.',
+           'Se acerca algo que tiene que salir: sueños, instinto y magnetismo te guiarán.'],
+          ['You crossed a dark time guided only by intuition, and you were not wrong.',
+           'Not everything is clear right now: trust what you feel even if you cannot see it yet.',
+           'Something that has to come out is approaching: dreams, instinct and magnetism will guide you.']],
+      a: ['Confía en lo que sientes aunque no lo veas.', 'Trust what you feel even if you cannot see it.'] },
+    'XVIIII': { e: ['la luz y la alegría sencilla', 'light and simple joy'],
+      p: [['Hubo luz después de la noche: una alegría sencilla que te devolvió la confianza.',
+           'Ahora todo está a la vista y todo está bien: sal afuera y deja que te dé la luz.',
+           'Se abre una etapa luminosa: claridad, calor y un nuevo comienzo con el corazón abierto.'],
+          ['There was light after the night: a simple joy that gave you back your trust.',
+           'Everything is in plain sight right now and everything is well: step outside and let the light reach you.',
+           'A luminous stage opens: clarity, warmth and a new beginning with an open heart.']],
+      a: ['Sal afuera y deja que te vean.', 'Step outside and let yourself be seen.'] },
+    'XX': { e: ['la llamada de tu vocación', 'the call of your vocation'],
+      p: [['Algo te llamó y respondiste: aquel despertar fue un renacer.',
+           'Ahora hay algo que ya no puedes ignorar: escucha lo que te llama y levántate.',
+           'Se acerca un renacer: una vocación que despierta y te pide que respondas.'],
+          ['Something called you and you answered: that awakening was a rebirth.',
+           'There is something you can no longer ignore: listen to what is calling you and rise.',
+           'A rebirth is coming: a vocation awakening and asking you to answer.']],
+      a: ['Responde a lo que te llama.', 'Answer what is calling you.'] },
+    'XXI': { e: ['un mundo propio, raro y completo', 'a world of your own, strange and complete'],
+      p: [['Construiste un mundo propio lleno de tus referencias, y en él aprendiste a jugar y a descubrir.',
+           'Ahora lo tienes todo: explora sin miedo a lo extraño y sin dejar de sentir.',
+           'Se abre un tiempo de realización: tu nicho, tu tecnología y tus emociones formarán un mundo completo.'],
+          ['You built a world of your own full of your references, and in it you learned to play and discover.',
+           'Right now you have it all: explore without fear of the strange and without ceasing to feel.',
+           'A time of fulfilment opens: your niche, your technology and your emotions will form a complete world.']],
+      a: ['Explora sin miedo a lo extraño.', 'Explore without fear of the strange.'] },
+    'XXII': { e: ['la delicadeza de mirar tus propias heridas', 'the delicacy of looking at your own wounds'],
+      p: [['Te pusiste alguna zancadilla sin darte cuenta, y esas marcas hoy forman parte de tu vestido.',
+           'Ahora mira con dulzura dónde te haces daño: verlo es el primer paso para dejar de hacerlo.',
+           'Se abre un tiempo de cuidado: tu fragilidad, mostrada sin miedo, será tu belleza.'],
+          ['You tripped yourself up without noticing, and those marks are part of your dress today.',
+           'Right now, look gently at where you hurt yourself: seeing it is the first step to stopping.',
+           'A time of care opens: your fragility, shown without fear, will be your beauty.']],
+      a: ['Trátate con delicadeza.', 'Treat yourself with delicacy.'] },
+    'XXIII': { e: ['la obsesión que te enseña quién eres', 'the obsession that shows you who you are'],
+      p: [['Hubo una obsesión, un vínculo que no soltabas, y gracias a ella conociste lo bueno y lo malo que tienes.',
+           'Ahora revisa tus rutinas y tus malos hábitos: enseña al mundo lo que eres, manchas incluidas.',
+           'Se acerca un tiempo de exponerte sin filtro: lo que muestres dejará de dominarte.'],
+          ['There was an obsession, a bond you would not let go of, and through it you came to know the good and the bad in you.',
+           'Right now, look at your routines and bad habits: show the world who you are, spots included.',
+           'A time of exposing yourself unfiltered is coming: what you show will no longer rule you.']],
+      a: ['Enséñate tal como eres y que te dé igual.', 'Show yourself as you are and do not care.'] },
+    '555': { e: ['la promesa de abundancia', 'the promise of abundance'],
+      p: [['Saltaste de línea temporal: algo que deseabas empezó a llegar y cambió tu forma de recibir.',
+           'Ahora la abundancia está en camino: decide qué harás con ella cuando llegue.',
+           'Se abre un tiempo de abundancia y deseo: prepárate para recibir y elige quién quieres ser.'],
+          ['You jumped timelines: something you wished for began to arrive and changed the way you receive.',
+           'Abundance is on its way: decide what you will do with it when it comes.',
+           'A time of abundance and desire opens: get ready to receive and choose who you want to be.']],
+      a: ['Prepárate para recibir y decide qué harás con ello.', 'Get ready to receive and decide what you will do with it.'] }
+  };
+  /* "de el" → "del", "a el" → "al" */
+  function de_(x) { return x.indexOf('el ') === 0 ? 'del ' + x.slice(3) : 'de ' + x; }
+  function a_(x) { return x.indexOf('el ') === 0 ? 'al ' + x.slice(3) : 'a ' + x; }
+  function cap(x) { return x.charAt(0).toUpperCase() + x.slice(1); }
+  var SUM = [
+    [function (e) { return 'Vienes de un tiempo marcado por ' + e[0] + '. Hoy todo gira en torno ' + a_(e[1]) + '. Y lo que se abre trae ' + e[2] + '.'; },
+     function (e) { return 'You come from a time marked by ' + e[0] + '. Today everything revolves around ' + e[1] + '. And what opens ahead brings ' + e[2] + '.'; }],
+    [function (e) { return 'Atrás queda ' + e[0] + '. En el centro de tu presente está ' + e[1] + '. Y delante se abre ' + e[2] + '.'; },
+     function (e) { return 'Behind you lies ' + e[0] + '. At the heart of your present is ' + e[1] + '. And ahead, ' + e[2] + ' is opening up.'; }],
+    [function (e) { return 'Tu tirada dibuja un camino: ' + de_(e[0]) + ' pasaste ' + a_(e[1]) + ', y ahora te espera ' + e[2] + '.'; },
+     function (e) { return 'Your spread traces a path: from ' + e[0] + ' you moved to ' + e[1] + ', and now ' + e[2] + ' awaits you.'; }]
+  ];
   function versions(c) {
     var k = c[0];
     var base = { img: IMG[k], vid: VID[k], alias: ALIAS[k], name: c[2], es: c[3], en: c[4] };
@@ -187,7 +402,9 @@
         hint = root.querySelector('.or-hint');
     var picked = [];
 
+    var sumT = -1;
     function deal() {
+      sumT = -1;
       picked = [];
       root.classList.remove('is-read');
       readEl.innerHTML = ''; readEl.classList.remove('is-on');
@@ -218,16 +435,26 @@
       if (picked.length === 3) setTimeout(read, 900);
     }
     function read() {
-      var L = lang();
+      var L = lang(), li = L ? 0 : 1;
+      if (sumT < 0) sumT = Math.floor(Math.random() * SUM.length);
       readEl.innerHTML = picked.map(function (p, k) {
-        var c = C[p.i], v = p.v;
+        var c = C[p.i], v = p.v, m = MSG[c[0]];
         return '<article class="or-read"><p class="mono or-read__pos">' + POS[k][L ? 0 : 1] + '</p>' +
           '<h3 class="display or-read__title">' + c[0] + (c[1] ? ' · ' + c[1] : '') + '</h3>' +
-          (v.name ? '<p class="or-read__es-name">' + v.name + '</p>' : '') +
+          (v.name && v.name.toUpperCase() !== c[1] ? '<p class="or-read__es-name">' + v.name + '</p>' : '') +
+          (m ? '<p class="or-read__msg">' + m.p[li][k] + '</p>' : '') +
           '<p class="or-read__text">' + (L ? v.es : v.en) + '</p></article>';
-      }).join('');
+      }).join('') + summary(li);
       readEl.classList.add('is-on'); againBtn.hidden = false; hint.hidden = true; root.classList.add('is-read');
       root.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function summary(li) {
+      var ms = picked.map(function (p) { return MSG[C[p.i][0]]; });
+      if (ms.some(function (m) { return !m; })) return '';
+      var e = ms.map(function (m) { return m.e[li]; });
+      return '<section class="or-sum"><p class="mono or-read__pos">' + (li ? 'Your reading’s message' : 'Mensaje de la tirada') + '</p>' +
+        '<p class="or-sum__text">' + SUM[sumT][li](e) + '</p>' +
+        '<p class="or-sum__adv"><span class="mono">' + (li ? 'The cards’ advice' : 'El consejo de las cartas') + '</span><b>' + ms[2].a[li] + '</b></p></section>';
     }
     againBtn.onclick = function () { deal(); root.scrollIntoView({ behavior: 'smooth' }); };
     var lb = document.getElementById('langBtn');
