@@ -1195,3 +1195,4 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
   .rb .rb-video .dj__hero { position: relative; inset: auto; aspect-ratio: var(--r, 4 / 5) !important; height: auto; width: min(100%, calc(75vh * var(--r, .8))); max-height: 75vh; transition: aspect-ratio .5s ease, width .5s ease; }
   .rb-video__yt { position: relative; width: 100%; aspect-ratio: 16 / 9; }
 }
+.rb-wave { cursor: pointer; }

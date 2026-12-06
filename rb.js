@@ -90,65 +90,79 @@
     rb.querySelector('.rb-btn--cue').addEventListener('click', function () { var b = document.querySelector('.pl-prev'); if (b) b.click(); });
     rb.querySelector('.rb-wave__press').addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
 
-    /* forma de onda grande */
-    var cv = rb.querySelector('.rb-wave__cv'), ctx = cv.getContext('2d');
-    var W = 0, H = 0, dpr = 1, N = 2400;
-    var lane1 = bands('CANDADISMO · deck 1', N), lane2 = bands('—', N), curTitle = '', shown = 0, target = 0, idle1 = .2;
+    /* forma de onda grande: una sola onda (la del tema que suena) que corre con la música */
+    var cv = rb.querySelector('.rb-wave__cv'), ctx = cv.getContext('2d'), wave = rb.querySelector('.rb-wave');
+    var W = 0, H = 0, dpr = 1, PX = 2, SPEED = 90;           /* 90 px por segundo, como el zoom de rekordbox */
+    var seed = fnv('—'), curTitle = '', pos = 0, lastSec = -1;
+    function fnv(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h; }
+    function hh(a, b) { var h = Math.imul(a ^ Math.imul(b + 1, 374761393), 668265263); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+    function smooth(sd, f) { var i = Math.floor(f), t = f - i; t = t * t * (3 - 2 * t); return hh(sd, i) * (1 - t) + hh(sd, i + 1) * t; }
+    function col(k) { /* graves, medios, agudos para la columna k (onda infinita y siempre igual para el mismo tema) */
+      var sec = Math.floor(k / 128), e = .4 + .6 * hh(seed, sec * 7 + 3);
+      if (hh(seed, sec * 7 + 5) < .2) e *= .35;              /* breaks */
+      if (k < 48) e *= k / 48;                               /* entrada */
+      var beat = (k % 8 < 2) ? 1 : .62;
+      return [Math.min(1, e * beat * (.55 + .45 * smooth(seed, k / 2.5))),
+              Math.min(1, e * (.3 + .55 * smooth(seed + 11, k / 1.7))),
+              Math.min(1, e * (.12 + .45 * smooth(seed + 23, k / 1.3)))];
+    }
     function size() {
       dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
       cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw();
     }
-    function lane(b, prog, y0, h, dim) {
-      var mid = y0 + h / 2, px = 2, cx = W / 2, i0 = prog * b.n;
-      for (var x = 0; x < W; x += px) {
-        var k = Math.floor(i0 + (x - cx) / px);
-        if (k < 0 || k >= b.n) continue;
-        var played = x < cx, a = dim ? .45 : (played ? .55 : 1);
-        var l = b.lo[k] * h * .48, m = b.mi[k] * h * .34, s = b.hi[k] * h * .2;
-        ctx.globalAlpha = a;
-        ctx.fillStyle = '#1f5cff'; ctx.fillRect(x, mid - l, px - .4, l * 2);
-        ctx.fillStyle = '#ff9e1b'; ctx.fillRect(x, mid - m, px - .4, m * 2);
-        ctx.fillStyle = '#f2f4f7'; ctx.fillRect(x, mid - s, px - .4, s * 2);
-        if (k % 32 === 0) { ctx.globalAlpha = .55; ctx.fillStyle = k % 128 === 0 ? '#e8343a' : '#ffffff'; ctx.fillRect(x, y0, 1, k % 128 === 0 ? 6 : 3); }
-      }
-      ctx.globalAlpha = 1;
-    }
     function draw() {
       if (!W) return;
-      ctx.clearRect(0, 0, W, H);
       ctx.fillStyle = '#0b0b0c'; ctx.fillRect(0, 0, W, H);
-      var h = H / 2;
-      lane(lane1, idle1, 0, h - 2, false);
-      ctx.fillStyle = '#222'; ctx.fillRect(0, h - 1, W, 2);
-      lane(lane2, shown, h + 1, h - 1, !curTitle);
-      ctx.fillStyle = '#e8343a'; ctx.fillRect(W / 2 - 1, 0, 2, H);
-      ctx.fillStyle = '#ffa31a'; ctx.beginPath(); ctx.moveTo(W / 2 - 6, 0); ctx.lineTo(W / 2 + 6, 0); ctx.lineTo(W / 2, 8); ctx.fill();
+      var cx = Math.round(W * .5), mid = H / 2, idle = !curTitle;
+      var k0 = Math.floor(pos / PX), off = pos - k0 * PX;
+      for (var x = -off; x < W; x += PX) {
+        var k = k0 + Math.round((x + off - cx) / PX);
+        if (k < 0) continue;
+        var c = col(k), l = c[0] * H * .47, m = c[1] * H * .33, sh = c[2] * H * .19;
+        ctx.globalAlpha = idle ? .4 : (x < cx ? .5 : 1);
+        ctx.fillStyle = '#1f5cff'; ctx.fillRect(x, mid - l, PX - .4, l * 2);
+        ctx.fillStyle = '#ff9e1b'; ctx.fillRect(x, mid - m, PX - .4, m * 2);
+        ctx.fillStyle = '#f2f4f7'; ctx.fillRect(x, mid - sh, PX - .4, sh * 2);
+        if (k % 32 === 0) { ctx.globalAlpha = .6; ctx.fillStyle = k % 128 === 0 ? '#e8343a' : '#ffffff'; ctx.fillRect(x, 0, 1, k % 128 === 0 ? 7 : 4); ctx.fillRect(x, H - (k % 128 === 0 ? 7 : 4), 1, 7); }
+      }
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = '#e8343a'; ctx.fillRect(cx - 1, 0, 2, H);
+      ctx.fillStyle = '#ffa31a'; ctx.beginPath(); ctx.moveTo(cx - 6, 0); ctx.lineTo(cx + 6, 0); ctx.lineTo(cx, 8); ctx.fill();
     }
     size();
     var ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null;
     if (ro) ro.observe(cv); else window.addEventListener('resize', size);
+    /* tocar la onda = play / pausa */
+    wave.addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
 
     /* sincronía con el reproductor */
     var npTitles = rb.querySelectorAll('.rb-np-title'), npTimes = rb.querySelectorAll('.rb-np-time'),
-        ovw = rb.querySelector('.rb-ovw--2'), ovOn = rb.querySelector('.rb-ovw__on'), last = performance.now();
+        ovw = rb.querySelector('.rb-ovw--2'), ovOn = rb.querySelector('.rb-ovw__on'), last = performance.now(), dirty = true;
+    function secs(txt) { var p = (txt || '').split(':').map(Number); if (p.some(isNaN)) return 0; return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + (p[1] || 0); }
     function frame(now) {
       if (!rb.isConnected) { if (ro) ro.disconnect(); return; }
       var dt = Math.min((now - last) / 1000, .05); last = now;
       var pt = document.querySelector('.pl-title'), pm = document.querySelector('.pl-time'), pf = document.querySelector('.pl-fill');
       var t = pt ? pt.textContent.trim() : '';
       if (t && t !== curTitle && !/no disponible|unavailable/i.test(t)) {
-        curTitle = t; lane2 = bands(t, N); shown = 0;
+        curTitle = t; seed = fnv(t); pos = 0; lastSec = -1; dirty = true;
         Array.prototype.forEach.call(npTitles, function (e) { e.textContent = t; });
         ovw.style.backgroundImage = miniSvg(t, 22); ovOn.style.backgroundImage = miniSvg(t, 22);
       }
-      if (pm) Array.prototype.forEach.call(npTimes, function (e) { e.textContent = pm.textContent; });
-      target = pf ? (parseFloat(pf.style.width) || 0) / 100 : 0;
-      if (Math.abs(target - shown) > .08) shown = target; else shown += (target - shown) * Math.min(1, dt * 6);
-      ovOn.style.width = (target * 100).toFixed(2) + '%';
       var playing = html.classList.contains('is-playing');
       rb.classList.toggle('is-live', playing);
-      if (playing) idle1 = (idle1 + dt / 420) % 1;
-      if (playing || Math.abs(target - shown) > .0005) draw();
+      if (pm) {
+        Array.prototype.forEach.call(npTimes, function (e) { e.textContent = pm.textContent; });
+        var sNow = secs(pm.textContent);
+        if (sNow !== lastSec) {                                /* el reproductor avisa cada segundo: corrige sin saltos */
+          var want = sNow * SPEED;
+          if (Math.abs(want - pos) > SPEED * 2.5) pos = want;   /* tema nuevo o salto en la barra */
+          lastSec = sNow; dirty = true;
+        }
+      }
+      if (playing) { pos += SPEED * dt; dirty = true; }
+      ovOn.style.width = (pf ? (parseFloat(pf.style.width) || 0) : 0).toFixed(2) + '%';
+      if (dirty) { draw(); dirty = false; }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
