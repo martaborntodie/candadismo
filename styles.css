@@ -1241,3 +1241,8 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
   .rb-main .rb-deck--1 .rb-deck__time { grid-column: 1 / -1; text-align: left; padding-top: 4px; }
   .rb-main .rb-deck--1 .rb-deck__time b, .rb-main .rb-deck--1 .rb-deck__time small { display: inline; margin-right: 10px; }
 }
+/* logo en la cabecera de DJ */
+.rb-deck__name a { background: none !important; filter: none !important; display: inline-block; }
+.rb-logo { display: block; height: clamp(44px, 4.6vw, 74px); width: auto; filter: brightness(1.35) contrast(1.05) drop-shadow(0 2px 6px rgba(0,0,0,.6)); transition: filter .2s; }
+.rb-deck__name a:hover .rb-logo { filter: brightness(1.6) drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
+@media (max-width: 720px) { .rb-logo { height: 40px; } }
