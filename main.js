@@ -26,12 +26,7 @@
   var tvTimer = null, tvVisBound = false;
   function initLanding() {
     clearTimeout(tvTimer);
-    var tv = document.querySelector('.gate .tv'), cdj = document.querySelector('.gate .cdj');
-    if (cdj) {
-      var setK = function () { if (cdj.offsetWidth) cdj.style.setProperty('--k', cdj.offsetWidth / 1000); };
-      setK();
-      if ('ResizeObserver' in window) new ResizeObserver(setK).observe(cdj); else window.addEventListener('resize', setK);
-    }
+    var tv = document.querySelector('.gate .tv');
     if (!tv) return;
     var v = tv.querySelector('.tv__video');
     var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -410,6 +405,8 @@
       };
       document.addEventListener('touchend', ask);
     } else enableMotion();
+    /* dados en 3D (three.js); si el navegador no puede, se quedan las fotos */
+    try { import('./dice3d.js?v=2').then(function (m) { m.mount(layer, dice); }).catch(function () {}); } catch (e) {}
     var last = performance.now();
     function tick(now) {
       if (!layer.isConnected) { window.removeEventListener('resize', size); window.removeEventListener('devicemotion', onMotion); window.removeEventListener('deviceorientation', onTilt); return; }

@@ -898,12 +898,12 @@ body { padding-top: var(--ph); }
 .tv.is-on .tv__glow { box-shadow: 0 0 70px 14px rgba(200,225,235,.22); }
 /* el dibujo de siempre (Portfolio IA / ai / Candadismo) solo al pasar el ratón */
 @media (hover: none) { .tv__on { animation: none !important; opacity: 0 !important; } }
-/* plato */
-.cdj__jog { position: absolute; left: 0; top: 0; width: 1000px; height: 747px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; }
-.cdj__plane { position: absolute; left: 0; top: 0; width: 512px; height: 512px; transform-origin: 0 0; transform: matrix3d(0.563873274, -0.0509417189, 0, -4.14310353e-05, -0.110432469, 0.240624609, 0, -0.00027706241, 0, 0, 1, 0, 385.963441, 205.972843, 0, 1); }
+/* plato (CDJ vista cenital): el anillo del plato gira; el display central y la luz se quedan quietos */
+.gate .cdj { width: clamp(153px, 17.88vw, 281px); aspect-ratio: 1700 / 1840; }
+.cdj__jog { position: absolute; left: 27.353%; top: 36.674%; width: 46.588%; aspect-ratio: 1; pointer-events: none; }
 .cdj__disc, .cdj__shade { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
-.cdj__disc { background-image: url(assets/img/cdj-disc.webp?v=1); animation: jog-spin 1.8s linear infinite; animation-play-state: paused; }
-.cdj__shade { background-image: url(assets/img/cdj-shade.webp?v=1); mix-blend-mode: multiply; }
+.cdj__disc { background-image: url(assets/img/cdj-top-disc.webp?v=1); animation: jog-spin 1.8s linear infinite; animation-play-state: paused; }
+.cdj__shade { background-image: url(assets/img/cdj-top-shade.webp?v=1); mix-blend-mode: multiply; }
 html.is-playing .cdj__disc { animation-play-state: running; }
 @keyframes jog-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cdj__disc { animation: none; } }
@@ -913,3 +913,7 @@ html.is-playing .cdj__disc { animation-play-state: running; }
   .gate__mails { flex-direction: column; gap: 4px; }
   .gate__foot a { word-break: break-all; }
 }
+
+/* Dados 3D (dice3d.js): el lienzo dibuja los dados; los <span> invisibles siguen recibiendo los toques */
+.dice-gl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.dice-layer.is-3d .die img { opacity: 0; }
