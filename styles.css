@@ -900,8 +900,8 @@ body { padding-top: var(--ph); }
 @media (hover: none) { .tv__on { animation: none !important; opacity: 0 !important; } }
 /* Portada sin logo arriba: tele y CDJ más grandes (misma altura) */
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.gate .tv { width: clamp(220px, 27vw, 430px); }
-.gate .cdj { width: clamp(179px, 21.9vw, 349px); aspect-ratio: 1320 / 1540; }
+.gate .tv { width: clamp(207px, 25.4vw, 404px); }
+.gate .cdj { width: clamp(190px, 23.2vw, 370px); aspect-ratio: 1320 / 1540; }
 .gate__doors { padding-top: 0 !important; margin-top: -2vh; }
 /* plato (CDJ vista cenital): el anillo del plato gira; el display central y la luz se quedan quietos */
 .cdj__jog { position: absolute; left: 27.614%; top: 39.039%; width: 44.848%; aspect-ratio: 1; pointer-events: none; }
