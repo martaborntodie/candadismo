@@ -880,3 +880,36 @@ body { padding-top: var(--ph); }
 /* El título CANDADISMO de la página de DJ enlaza a Instagram */
 .dj__titlelink { color: inherit; -webkit-text-fill-color: inherit; text-decoration: none; display: inline-block; transition: transform .25s ease, filter .25s ease; }
 .dj__titlelink:hover { transform: translateY(-2px); filter: brightness(1.12); }
+
+/* ===== Portada: la tele reproduce los trabajos de IA; el plato de la CDJ gira con la música ===== */
+.obj__body { position: absolute; inset: 0; display: block; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.obj__body img { transform: none !important; }
+.door--ia:hover .obj__body, .door--ia .is-dragging .obj__body { transform: scale(1.04); }
+.door--dj:hover .obj__body, .door--dj .is-dragging .obj__body { transform: rotate(-3deg) scale(1.04); }
+/* pantalla: debajo del marco, encima de la tele apagada */
+.tv__screen { position: absolute; left: 13.4%; top: 14.1%; width: 74.8%; height: 68.5%; overflow: hidden; border-radius: 5%; background: #1d2322; pointer-events: none; }
+.tv__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: contrast(1.08) saturate(1.05); }
+.tv.is-on .tv__video { animation: crt-on 1.2s steps(1, end) forwards; }
+.tv__screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: repeating-linear-gradient(0deg, rgba(0,0,0,.16) 0 1px, transparent 1px 3px),
+              radial-gradient(ellipse at 28% 18%, rgba(255,255,255,.16), transparent 50%),
+              radial-gradient(ellipse at center, transparent 58%, rgba(0,0,0,.5) 100%); }
+.tv__frame, .tv__on { pointer-events: none; }
+.tv.is-on .tv__glow { box-shadow: 0 0 70px 14px rgba(200,225,235,.22); }
+/* el dibujo de siempre (Portfolio IA / ai / Candadismo) solo al pasar el ratón */
+@media (hover: none) { .tv__on { animation: none !important; opacity: 0 !important; } }
+/* plato */
+.cdj__jog { position: absolute; left: 0; top: 0; width: 1000px; height: 747px; transform-origin: 0 0; transform: scale(var(--k, .4)); pointer-events: none; }
+.cdj__plane { position: absolute; left: 0; top: 0; width: 512px; height: 512px; transform-origin: 0 0; transform: matrix3d(0.563873274, -0.0509417189, 0, -4.14310353e-05, -0.110432469, 0.240624609, 0, -0.00027706241, 0, 0, 1, 0, 385.963441, 205.972843, 0, 1); }
+.cdj__disc, .cdj__shade { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
+.cdj__disc { background-image: url(assets/img/cdj-disc.webp?v=1); animation: jog-spin 1.8s linear infinite; animation-play-state: paused; }
+.cdj__shade { background-image: url(assets/img/cdj-shade.webp?v=1); mix-blend-mode: multiply; }
+html.is-playing .cdj__disc { animation-play-state: running; }
+@keyframes jog-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cdj__disc { animation: none; } }
+/* pie de la portada en móvil: sin desbordar a lo ancho */
+@media (max-width: 600px) {
+  .gate__foot { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 10px; }
+  .gate__mails { flex-direction: column; gap: 4px; }
+  .gate__foot a { word-break: break-all; }
+}

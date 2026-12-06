@@ -16,9 +16,37 @@
     initSlides();
     initDrag();
     initDice();
+    initLanding();
     initMesa();
     if (window.initOracle) window.initOracle();
     initProjects();
+  }
+
+  /* Portada: la tele se enciende al segundo y reproduce el montaje; el plato se escala con la CDJ */
+  var tvTimer = null, tvVisBound = false;
+  function initLanding() {
+    clearTimeout(tvTimer);
+    var tv = document.querySelector('.gate .tv'), cdj = document.querySelector('.gate .cdj');
+    if (cdj) {
+      var setK = function () { if (cdj.offsetWidth) cdj.style.setProperty('--k', cdj.offsetWidth / 1000); };
+      setK();
+      if ('ResizeObserver' in window) new ResizeObserver(setK).observe(cdj); else window.addEventListener('resize', setK);
+    }
+    if (!tv) return;
+    var v = tv.querySelector('.tv__video');
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    tvTimer = setTimeout(function () {
+      if (!v || !v.isConnected) return;
+      if (!reduce) { v.src = v.getAttribute('data-src'); v.muted = true; var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      tv.classList.add('is-on');
+    }, 1000);
+    if (tvVisBound) return;
+    tvVisBound = true;
+    document.addEventListener('visibilitychange', function () {
+      var v = document.querySelector('.gate .tv__video');
+      if (!v || !v.src) return;
+      if (document.hidden) v.pause(); else { var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    });
   }
 
   /* Página IA: los vídeos de la galería solo cargan y suenan (sin sonido) cuando se ven */

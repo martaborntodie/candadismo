@@ -85,6 +85,7 @@
     playBtn.innerHTML = icon(p ? 'pause' : 'play');
     playBtn.setAttribute('aria-label', p ? 'Pausa' : 'Play');
     root.classList.toggle('is-playing', p);
+    document.documentElement.classList.toggle('is-playing', p);
   }
   function showMeta(sound) {
     titleEl.textContent = (sound && sound.title) || TRACKS[idx].title;
