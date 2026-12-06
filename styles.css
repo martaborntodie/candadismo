@@ -1246,3 +1246,24 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
 .rb-logo { display: block; height: clamp(44px, 4.6vw, 74px); width: auto; filter: brightness(1.35) contrast(1.05) drop-shadow(0 2px 6px rgba(0,0,0,.6)); transition: filter .2s; }
 .rb-deck__name a:hover .rb-logo { filter: brightness(1.6) drop-shadow(0 2px 8px rgba(0,0,0,.6)); }
 @media (max-width: 720px) { .rb-logo { height: 40px; } }
+/* rekordbox simplificado: solo lo útil */
+.rb-decks { grid-template-columns: 1fr; }
+.rb-deck__head { grid-template-columns: auto minmax(0, 1fr) auto; }
+.rb-deck__body--2 { grid-template-columns: minmax(0, 1fr) auto; }
+.rb-tp { flex-direction: row; }
+.rb-pads { grid-template-columns: repeat(4, 1fr); }
+.rb-row { grid-template-columns: 30px minmax(0, 1fr) 130px 80px 110px; }
+.rb-row--v { grid-template-columns: 30px minmax(0, 1fr) minmax(0, 1.2fr) 130px 70px; }
+.rb-row--live { grid-template-columns: 30px minmax(0, 1fr) 100px; }
+.rb-tree ul { margin-top: 0; }
+.rb-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 0; padding: 0; }
+.rb-tags li { font-size: 10px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 9px; border: 1px solid #3a3d43; border-radius: 99px; color: #b9bcc1; }
+@media (max-width: 720px) {
+  .rb-deck__head { grid-template-columns: auto minmax(0, 1fr); }
+  .rb-deck__body--2 { grid-template-columns: 1fr; }
+  .rb-pads { grid-template-columns: 1fr 1fr; }
+  .rb-tp { justify-content: center; }
+  .rb-row, .rb-row--live { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .rb-row .rb-c--l, .rb-row .rb-c--k { display: none; }
+  .rb-row--v .rb-c--k { display: block; }
+}

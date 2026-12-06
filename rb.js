@@ -38,14 +38,9 @@
   }
 
   window.initRb = function () {
-    cancelAnimationFrame(raf); clearInterval(clockT);
+    cancelAnimationFrame(raf);
     var rb = document.querySelector('.rb'); if (!rb) return;
     var html = document.documentElement;
-
-    /* reloj */
-    var clock = rb.querySelector('#rbClock');
-    function tickClock() { var d = new Date(); if (clock) clock.textContent = ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-    tickClock(); clockT = setInterval(function () { if (!rb.isConnected) { clearInterval(clockT); return; } tickClock(); }, 10000);
 
     /* vistas del navegador */
     var title = rb.querySelector('.rb-list__title');
@@ -71,7 +66,6 @@
 
     /* mini formas de onda de la lista */
     Array.prototype.forEach.call(rb.querySelectorAll('[data-wave]'), function (el) { el.style.backgroundImage = miniSvg(el.dataset.wave, 22); });
-    rb.querySelector('.rb-ovw--1').style.backgroundImage = miniSvg('CANDADISMO profile', 22);
 
     /* ventana de vídeo: sets de YouTube */
     var yt = rb.querySelector('.rb-video__yt'), hero = rb.querySelector('.rb-video .dj__hero'), back = rb.querySelector('.rb-video__back');
@@ -137,7 +131,7 @@
 
     /* sincronía con el reproductor */
     var npTitles = rb.querySelectorAll('.rb-np-title'), npTimes = rb.querySelectorAll('.rb-np-time'),
-        ovw = rb.querySelector('.rb-ovw--2'), ovOn = rb.querySelector('.rb-ovw__on'), last = performance.now(), dirty = true;
+        last = performance.now(), dirty = true;
     function secs(txt) { var p = (txt || '').split(':').map(Number); if (p.some(isNaN)) return 0; return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + (p[1] || 0); }
     function frame(now) {
       if (!rb.isConnected) { if (ro) ro.disconnect(); return; }
@@ -147,7 +141,6 @@
       if (t && t !== curTitle && !/no disponible|unavailable/i.test(t)) {
         curTitle = t; seed = fnv(t); pos = 0; lastSec = -1; dirty = true;
         Array.prototype.forEach.call(npTitles, function (e) { e.textContent = t; });
-        ovw.style.backgroundImage = miniSvg(t, 22); ovOn.style.backgroundImage = miniSvg(t, 22);
       }
       var playing = html.classList.contains('is-playing');
       rb.classList.toggle('is-live', playing);
@@ -161,8 +154,6 @@
         }
       }
       if (playing) { pos += SPEED * dt; dirty = true; }
-      ovOn.style.width = (pf ? (parseFloat(pf.style.width) || 0) : 0).toFixed(2) + '%';
-      if (ovw.clientWidth && ovOn._w !== ovw.clientWidth) { ovOn._w = ovw.clientWidth; ovOn.style.backgroundSize = ovw.clientWidth + 'px 100%'; }
       if (dirty) { draw(); dirty = false; }
       raf = requestAnimationFrame(frame);
     }

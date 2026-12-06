@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=61">
+<link rel="stylesheet" href="styles.css?v=62">
 </head>
 <body class="page-dj page-rb">
 <div id="player" class="player"></div>
@@ -24,8 +24,6 @@
   <!-- barra superior (como rekordbox) -->
   <header class="rb-top">
     <a class="rb-top__logo" href="index.html" aria-label="Home"><img src="assets/img/favicon.png?v=5" alt=""></a>
-    <span class="rb-top__mode">PERFORMANCE <i>⌃⌄</i></span>
-    <span class="rb-top__mode rb-hide-s">2Deck Horizontal <i>⌃⌄</i></span>
     <nav class="rb-top__nav">
       <a href="index.html"><span class="rb-chk is-on"></span>HOME</a>
       <a href="ia.html"><span class="rb-chk is-on"></span><span class="en">AI CREATIVE</span><span class="es">TRABAJOS IA</span></a>
@@ -33,38 +31,28 @@
       <a href="#contact"><span class="rb-chk"></span><span class="en">BOOKINGS</span><span class="es">CONTRATACIÓN</span></a>
     </nav>
     <span class="rb-top__right">
-      <span class="rb-top__midi rb-hide-s">MIDI</span>
       <button class="lang" id="langBtn" aria-label="Cambiar idioma / Switch language"><span data-l="en">EN</span> / <span data-l="es">ES</span></button>
-      <span class="rb-top__vu rb-hide-s"><i></i></span>
-      <span class="rb-top__clock" id="rbClock">00:00</span>
     </span>
   </header>
 
-  <!-- efectos = géneros -->
-  <section class="rb-fx" aria-label="Genres">
-    <div class="rb-fx__unit"><span class="rb-fx__id">FX1</span><span class="rb-fx__btns"><b class="is-on">1</b><b>2</b><b>S</b><b>3</b><b>4</b><b>M</b></span><span class="rb-fx__slot"><span class="rb-fx__name">RUMBA <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">DECONSTRUCTED CLUB <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">NEOPERREO <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">BREAKS <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__auto">AUTO MODE<small><b>AUTO</b> TAP</small></span></div>
-    <div class="rb-fx__unit"><span class="rb-fx__id">FX2</span><span class="rb-fx__btns"><b class="is-on">1</b><b>2</b><b>S</b><b>3</b><b>4</b><b>M</b></span><span class="rb-fx__slot"><span class="rb-fx__name">REGGAETON <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">LATINCORE <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">TRANCE <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">TRIBAL <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__auto">AUTO MODE<small><b>AUTO</b> TAP</small></span></div>
-  </section>
 
   <!-- lo principal: descripción y fotos -->
   <section class="rb-main">
     <div class="rb-deck rb-deck--1">
       <div class="rb-deck__head">
-        <span class="rb-num">1</span>
         <span class="rb-art" style="background-image:url(assets/img/dj-06.jpg);background-position:50% 25%"></span>
         <div class="rb-deck__track">
           <h1 class="rb-deck__name"><a href="https://www.instagram.com/candadismo/" target="_blank" rel="noopener" aria-label="Candadismo en Instagram"><img class="rb-logo" src="assets/img/candadismo-logo.png?v=2" alt="Candadismo"></a></h1>
           <span>Marta Cruz Ortiz · Jaén, 2000</span>
         </div>
         <div class="rb-deck__time"><b>DJ · <span class="en">PRODUCER</span><span class="es">PRODUCTORA</span></b><small>DEPRERREO · BCN</small></div>
-        <div class="rb-deck__sync"><span>KEY<br>SYNC</span><span class="is-on">BEAT<br>SYNC<em>MASTER</em></span></div>
       </div>
-      <div class="rb-ovw rb-ovw--1"><i class="rb-ovw__cue" style="left:22%">A</i><i class="rb-ovw__cue rb-ovw__cue--b" style="left:58%">B</i></div>
       <div class="rb-deck__body rb-deck__body--1">
         <div class="rb-info">
           <p class="mono rb-lbl">INFO</p>
           <p class="en" lang="en"><b>Candadismo</b> is the DJ and production project of Marta Cruz. Andalusian roots run through a club language of her own: rumba and reggaeton broken down and rebuilt through deconstructed club, breaks, trance and tribal percussion. Sensual, absurd and nostalgic at once.</p><p class="es" lang="es"><b>Candadismo</b> es el proyecto de DJ y producción de Marta Cruz. Sus raíces andaluzas atraviesan un lenguaje de club propio: rumba y reggaeton desmontados y reconstruidos a golpe de deconstructed club, breaks, trance y percusión tribal. Sensual, absurdo y nostálgico a la vez.</p>
           <p class="en" lang="en">Resident at <b>Deprerreo</b> in Barcelona since 2024. Sónar × Boiler Room, Razzmatazz, Apolo, Rinse FM and dates across Madrid, Andalusia, Paris and Prague.</p><p class="es" lang="es">Residente de <b>Deprerreo</b> en Barcelona desde 2024. Sónar × Boiler Room, Razzmatazz, Apolo, Rinse FM y fechas en Madrid, Andalucía, París y Praga.</p>
+          <ul class="rb-tags"><li>Rumba</li><li>Deconstructed club</li><li>Neoperreo</li><li>Breaks</li><li>Reggaeton</li><li>Latincore</li><li>Trance</li><li>Tribal</li></ul>
           <div class="rb-links">
             <a href="https://soundcloud.com/candadismo" target="_blank" rel="noopener">SoundCloud ↗</a>
             <a href="https://www.mixcloud.com/candadismo/" target="_blank" rel="noopener">Mixcloud ↗</a>
@@ -77,7 +65,6 @@
           <ul class="rb-hot__list">
             <li class="is-set"><i class="rb-hc rb-hc--a">A</i><b>16.01</b><span>TBA</span></li>
             <li class="is-set"><i class="rb-hc rb-hc--b">B</i><b>28.01</b><span>TBA</span></li>
-            <li><i class="rb-hc">C</i></li><li><i class="rb-hc">D</i></li>
           </ul>
         </div>
       </div>
@@ -118,40 +105,31 @@
   <!-- forma de onda grande -->
   <section class="rb-wave" title="Play / Pause">
     <canvas class="rb-wave__cv"></canvas>
-    <span class="rb-wave__lab rb-wave__lab--1">2 · <b class="rb-np-title">—</b></span>
+    <span class="rb-wave__lab rb-wave__lab--1"><b class="rb-np-title">—</b></span>
     <button class="rb-wave__press" type="button"><span class="en">▶ PRESS PLAY</span><span class="es">▶ DALE AL PLAY</span></button>
   </section>
 
   <!-- decks -->
   <section class="rb-decks">
-    <div class="rb-mixer" aria-hidden="true">
-      <div class="rb-mx__ch"><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>TRIM</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>HIGH</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>MID</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>LOW</small></span><b class="rb-mx__cue">CUE</b><span class="rb-mx__fader"><span class="rb-vu"><i></i></span><span class="rb-mx__cap"></span></span></div>
-      <div class="rb-mx__ch"><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>TRIM</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>HIGH</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>MID</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>LOW</small></span><b class="rb-mx__cue">CUE</b><span class="rb-mx__fader"><span class="rb-vu rb-vu--2"><i></i></span><span class="rb-mx__cap"></span></span></div>
-      <span class="rb-mx__xf"><span></span></span>
-    </div>
 
     <div class="rb-deck rb-deck--2">
       <div class="rb-deck__head">
-        <span class="rb-num">2</span>
         <span class="rb-art rb-art--disc"></span>
         <div class="rb-deck__track">
           <b class="rb-np-title rb-deck__song">—</b>
           <span><span class="en">Greatest hits · press play</span><span class="es">Greatest hits · dale al play</span></span>
         </div>
         <div class="rb-deck__time"><b class="rb-np-time">0:00</b><small><span class="en">ELAPSED</span><span class="es">TRANSCURRIDO</span></small></div>
-        <div class="rb-deck__sync"><span>KEY<br>SYNC</span><span>BEAT<br>SYNC<em>MASTER</em></span></div>
       </div>
-      <div class="rb-ovw rb-ovw--2"><span class="rb-ovw__on"></span></div>
       <div class="rb-deck__body rb-deck__body--2">
         <div class="rb-pads">
-          <p class="mono rb-lbl">HOT CUE · <span class="en">QUICK PLAY</span><span class="es">SUENA YA</span></p>
+          <p class="mono rb-lbl"><span class="en">QUICK PLAY</span><span class="es">SUENA YA</span></p>
           <a class="rb-pad" href="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" data-title="La Cantera Mixes 01"><i>◀</i><span>La Cantera Mixes 01</span><i>▶</i></a><a class="rb-pad" href="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" target="_blank" rel="noopener" data-play="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" data-title="LIZZ presents Candadismo"><i>◀</i><span>LIZZ presents Candadismo</span><i>▶</i></a><a class="rb-pad" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" data-title="Bim Bom Bam"><i>◀</i><span>Bim Bom Bam</span><i>▶</i></a><a class="rb-pad" href="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" target="_blank" rel="noopener" data-play="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" data-title="Pinocho"><i>◀</i><span>Pinocho</span><i>▶</i></a>
         </div>
         <div class="rb-tp">
           <button class="rb-btn rb-btn--cue" type="button" aria-label="Anterior / Previous">CUE</button>
           <button class="rb-btn rb-btn--play" type="button" aria-label="Play / Pausa">▶</button>
         </div>
-        <div class="rb-jog"><span class="rb-jog__ring"><i></i></span><span class="rb-jog__c"><b class="rb-np-time">0:00</b><small>DECK 2</small></span></div>
       </div>
     </div>
   </section>
@@ -159,7 +137,6 @@
   <!-- navegador -->
   <section class="rb-browser">
     <aside class="rb-tree">
-      <p class="rb-tree__tools"><b>TAG</b><i></i><i></i><i></i></p>
       <ul>
         <li><button type="button" class="rb-tree__it is-active" data-view="hits">▾ Greatest hits</button></li>
         <li><button type="button" class="rb-tree__it rb-tree__sub" data-view="mix">Mixes</button></li>
@@ -174,16 +151,16 @@
       </ul>
     </aside>
     <div class="rb-list">
-      <div class="rb-list__bar"><span class="rb-list__title">Greatest hits (7)</span><span class="rb-list__search">⌕</span></div>
+      <div class="rb-list__bar"><span class="rb-list__title">Greatest hits (7)</span></div>
       <div class="rb-view" data-for="hits mix track">
-        <div class="rb-row rb-row--h"><span class="rb-c rb-c--n">#</span><span class="rb-c rb-c--pre">Preview</span><span class="rb-c rb-c--t"><span class="en">Title / Artist</span><span class="es">Título / Artista</span></span><span class="rb-c rb-c--l">Label</span><span class="rb-c rb-c--k"><span class="en">Type</span><span class="es">Tipo</span></span><span class="rb-c rb-c--s"></span></div>
-        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" data-title="La Cantera Mixes 01 — Candadismo"><span class="rb-c rb-c--n">1</span><span class="rb-c rb-c--pre" data-wave="La Cantera Mixes 01"></span><span class="rb-c rb-c--t"><b>La Cantera Mixes 01</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" target="_blank" rel="noopener" data-play="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" data-title="LIZZ presents Candadismo — Candadismo"><span class="rb-c rb-c--n">2</span><span class="rb-c rb-c--pre" data-wave="LIZZ presents Candadismo"></span><span class="rb-c rb-c--t"><b>LIZZ presents Candadismo</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Rinse FM</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" target="_blank" rel="noopener" data-play="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" data-title="Plasma Radio 113 — Candadismo"><span class="rb-c rb-c--n">3</span><span class="rb-c rb-c--pre" data-wave="Plasma Radio 113"></span><span class="rb-c rb-c--t"><b>Plasma Radio 113</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Plasma Radio</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" data-title="Bim Bom Bam — Candadismo"><span class="rb-c rb-c--n">4</span><span class="rb-c rb-c--pre" data-wave="Bim Bom Bam"></span><span class="rb-c rb-c--t"><b>Bim Bom Bam</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" data-title="Escúchala — LMiranda x Malandra"><span class="rb-c rb-c--n">5</span><span class="rb-c rb-c--pre" data-wave="Escúchala"></span><span class="rb-c rb-c--t"><b>Escúchala</b><small>LMiranda x Malandra</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="track" href="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" target="_blank" rel="noopener" data-play="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" data-title="Pinocho — Candadismo &amp; L’Miranda"><span class="rb-c rb-c--n">6</span><span class="rb-c rb-c--pre" data-wave="Pinocho"></span><span class="rb-c rb-c--t"><b>Pinocho</b><small>Candadismo &amp; L’Miranda</small></span><span class="rb-c rb-c--l">Pikoteo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
-        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" data-title="Bim Bom Bam (Gitano del Futuro remix) — Candadismo"><span class="rb-c rb-c--n">7</span><span class="rb-c rb-c--pre" data-wave="Bim Bom Bam (Gitano del Futuro remix)"></span><span class="rb-c rb-c--t"><b>Bim Bom Bam (Gitano del Futuro remix)</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <div class="rb-row rb-row--h"><span class="rb-c rb-c--n">#</span><span class="rb-c rb-c--t"><span class="en">Title / Artist</span><span class="es">Título / Artista</span></span><span class="rb-c rb-c--l">Label</span><span class="rb-c rb-c--k"><span class="en">Type</span><span class="es">Tipo</span></span><span class="rb-c rb-c--s"></span></div>
+        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" data-title="La Cantera Mixes 01 — Candadismo"><span class="rb-c rb-c--n">1</span><span class="rb-c rb-c--t"><b>La Cantera Mixes 01</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" target="_blank" rel="noopener" data-play="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" data-title="LIZZ presents Candadismo — Candadismo"><span class="rb-c rb-c--n">2</span><span class="rb-c rb-c--t"><b>LIZZ presents Candadismo</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Rinse FM</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="mix" href="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" target="_blank" rel="noopener" data-play="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" data-title="Plasma Radio 113 — Candadismo"><span class="rb-c rb-c--n">3</span><span class="rb-c rb-c--t"><b>Plasma Radio 113</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Plasma Radio</span><span class="rb-c rb-c--k">MIX</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" data-title="Bim Bom Bam — Candadismo"><span class="rb-c rb-c--n">4</span><span class="rb-c rb-c--t"><b>Bim Bom Bam</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" data-title="Escúchala — LMiranda x Malandra"><span class="rb-c rb-c--n">5</span><span class="rb-c rb-c--t"><b>Escúchala</b><small>LMiranda x Malandra</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="track" href="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" target="_blank" rel="noopener" data-play="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" data-title="Pinocho — Candadismo &amp; L’Miranda"><span class="rb-c rb-c--n">6</span><span class="rb-c rb-c--t"><b>Pinocho</b><small>Candadismo &amp; L’Miranda</small></span><span class="rb-c rb-c--l">Pikoteo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
+        <a class="rb-row" data-kind="track" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" data-title="Bim Bom Bam (Gitano del Futuro remix) — Candadismo"><span class="rb-c rb-c--n">7</span><span class="rb-c rb-c--t"><b>Bim Bom Bam (Gitano del Futuro remix)</b><small>Candadismo</small></span><span class="rb-c rb-c--l">Deprerreo</span><span class="rb-c rb-c--k">TRACK</span><span class="rb-c rb-c--s">SoundCloud ↗</span></a>
       </div>
       <div class="rb-view" data-for="venues" hidden>
         <div class="rb-row rb-row--v rb-row--h"><span class="rb-c rb-c--n">#</span><span class="rb-c rb-c--t">Venue</span><span class="rb-c rb-c--w"><span class="en">With</span><span class="es">Con</span></span><span class="rb-c rb-c--k"><span class="en">City</span><span class="es">Ciudad</span></span><span class="rb-c rb-c--s"></span></div>
@@ -220,7 +197,7 @@
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script src="player.js?v=4"></script>
 <script src="oracle.js?v=36"></script>
-<script src="rb.js?v=6"></script>
+<script src="rb.js?v=7"></script>
 <script src="main.js?v=31"></script>
 </body>
 </html>
