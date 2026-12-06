@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=42">
+<link rel="stylesheet" href="styles.css?v=44">
 </head>
 <body class="page-dj">
 <div id="player" class="player"></div>
@@ -28,13 +28,14 @@
   </nav>
   <button class="lang" id="langBtn" aria-label="Cambiar idioma / Switch language"><span data-l="en">EN</span> / <span data-l="es">ES</span></button>
 </header>
-<!-- ========== DJ (todo en una pantalla en escritorio) ========== -->
-<section class="dj dj1" id="dj">
-  <div class="dj1__intro">
-    <a class="mono dj__back" href="index.html">← Home</a>
-    <h2 class="display dj__title">CANDADISMO</h2>
-    <p class="mono dj__kicker">02 — DJ · <span class="en">producer</span><span class="es">productora</span> · Deprerreo</p>
-    <div class="dj__bio">
+<!-- ========== DJ ========== -->
+<section class="dj" id="dj">
+  <div class="dj__top">
+    <div class="dj__intro">
+      <a class="mono dj__back" href="index.html">← Home</a>
+      <h2 class="display dj__title"><a class="dj__titlelink" href="https://www.instagram.com/candadismo/" target="_blank" rel="noopener" aria-label="Candadismo en Instagram">CANDADISMO</a></h2>
+      <p class="mono dj__kicker">02 — DJ · <span class="en">producer</span><span class="es">productora</span> · Deprerreo</p>
+      <div class="dj__bio">
       <p class="en"><b>Candadismo</b> is the DJ and production project of Marta Cruz Ortiz (Jaén, 2000). Andalusian roots run through a club language of her own: rumba and reggaeton broken down and rebuilt through deconstructed club, breaks, trance and tribal percussion. Sensual, absurd and nostalgic at once.</p>
       <p class="es"><b>Candadismo</b> es el proyecto de DJ y producción de Marta Cruz Ortiz (Jaén, 2000). Sus raíces andaluzas atraviesan un lenguaje de club propio: rumba y reggaeton desmontados y reconstruidos a golpe de deconstructed club, breaks, trance y percusión tribal. Sensual, absurdo y nostálgico a la vez.</p>
       <p class="en">Resident at <b>Deprerreo</b> in Barcelona since 2024. Sónar × Boiler Room, Razzmatazz, Apolo, Rinse FM and dates across Madrid, Andalusia, Paris and Prague.</p>
@@ -46,22 +47,7 @@
         <a class="btn btn--line" href="https://www.instagram.com/candadismo/" target="_blank" rel="noopener">Instagram ↗</a>
       </div>
       </div>
-    <div class="dj1__row">
-      <div class="dj__dates">
-        <p class="mono label"><span class="en">Upcoming dates</span><span class="es">Próximas fechas</span></p>
-        <ul>
-          <li><span class="dj__date">16.01</span><span class="dj__where">TBA</span><em>TBA</em></li>
-          <li><span class="dj__date">28.01</span><span class="dj__where">TBA</span><em>TBA</em></li>
-        </ul>
-      </div>
-      <div class="dj1__book" id="contact">
-        <p class="mono label"><span class="en">Bookings</span><span class="es">Contrataciones</span></p>
-        <a class="dj1__mail" href="mailto:deprerreoforever@gmail.com">deprerreoforever<wbr>@gmail.com</a>
-      </div>
     </div>
-  </div>
-
-  <div class="dj1__media">
     <div class="dj__hero">
     <div class="slides" data-slides>
       <img class="is-active" src="assets/img/dj-01.jpg" alt="Candadismo" style="object-position:62% 40%" decoding="async">
@@ -89,7 +75,15 @@
     </div>
   </div>
 
-  <div class="dj1__side">
+  <div class="dj__dates">
+    <p class="mono label"><span class="en">Upcoming dates</span><span class="es">Próximas fechas</span></p>
+    <ul>
+      <li><span class="dj__date">16.01</span><span class="dj__where">TBA</span><em>TBA</em></li>
+      <li><span class="dj__date">28.01</span><span class="dj__where">TBA</span><em>TBA</em></li>
+    </ul>
+  </div>
+
+  <div class="dj__venuesrow">
     <div class="dj__venues">
       <p class="mono label"><span class="en">Played at</span><span class="es">He pinchado en</span></p>
       <ul>
@@ -109,32 +103,43 @@
         <li class="has-crew"><a class="crew-link" href="https://www.instagram.com/p/Coc2l-HqQoN/" target="_blank" rel="noopener"><span class="venue">Planta Baja</span><span class="crew">w/ Caballito Club de Baile</span> <em>GRX</em></a></li>
       </ul>
     </div>
-    <div class="dj1__hits">
-      <p class="mono label">Greatest hits <span class="dj1__hint"><span class="en">· play here</span><span class="es">· suenan aquí arriba</span></span></p>
-      <div class="dj1__cols">
-        <div><p class="mono sublabel">Mixes</p><ul class="hits">
-          <li><a class="hit" href="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo" data-title="La Cantera Mixes 01"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">La Cantera Mixes 01</span><em>Deprerreo</em></a></li>
-          <li><a class="hit" href="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" target="_blank" rel="noopener" data-play="https://soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025" data-title="LIZZ presents Candadismo"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">LIZZ presents Candadismo</span><em>Rinse FM</em></a></li>
-          <li><a class="hit" href="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" target="_blank" rel="noopener" data-play="https://soundcloud.com/itsplasmaradio/113-candadismo-deprerreo" data-title="Plasma Radio 113"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">Plasma Radio 113</span><em>Deprerreo</em></a></li>
-        </ul></div>
-        <div><p class="mono sublabel">Tracks</p><ul class="hits">
-          <li><a class="hit" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1" data-title="Bim Bom Bam"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">Bim Bom Bam</span><em>Candadismo</em></a></li>
-          <li><a class="hit" href="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala" data-title="Escúchala"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">Escúchala</span><em>LMiranda x Malandra</em></a></li>
-          <li><a class="hit" href="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" target="_blank" rel="noopener" data-play="https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35" data-title="Pinocho — Candadismo &amp; L’Miranda"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">Pinocho</span><em>Candadismo &amp; L’Miranda</em></a></li>
-          <li><a class="hit" href="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" target="_blank" rel="noopener" data-play="https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro" data-title="Bim Bom Bam (Gitano del Futuro remix)"><span class="hit__ic" aria-hidden="true">▶</span><span class="hit__t">Bim Bom Bam (Gitano del Futuro remix)</span><em>Remix</em></a></li>
-        </ul></div>
-      </div>
+  </div>
+
+  <h3 class="display dj__sub">GREATEST <span class="alt">hits</span></h3>
+  <div class="music music--short">
+    <div class="music__col">
+      <p class="mono label">MIXES</p>
+      <iframe loading="lazy" title="La Cantera Mixes 01 — Candadismo" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/deprerreo/la-cantera-mixes-01-candadismo&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+      <iframe loading="lazy" title="LIZZ presents Candadismo — Rinse FM" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/rinsefm/lizz-presents-candadismo-03-july-2025&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+      <iframe loading="lazy" title="Plasma Radio 113 — Candadismo (Deprerreo)" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/itsplasmaradio/113-candadismo-deprerreo&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
     </div>
-    <div class="dj1__live">
-      <p class="mono label"><span class="en">Live sets</span><span class="es">Sets en vídeo</span></p>
-      <div class="dj1__thumbs">
-        <a class="thumb" href="https://www.youtube.com/watch?v=iFm9CkrgnnI&amp;t=2543s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/iFm9CkrgnnI/hqdefault.jpg" alt="" loading="lazy"><span class="thumb__play" aria-hidden="true">▶</span><em>Live set ↗</em></a>
-        <a class="thumb" href="https://www.youtube.com/watch?v=LaVY-rOEPG4&amp;t=1270s" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/LaVY-rOEPG4/hqdefault.jpg" alt="" loading="lazy"><span class="thumb__play" aria-hidden="true">▶</span><em>Deprerreo — No Request ↗</em></a>
-      </div>
+    <div class="music__col">
+      <p class="mono label">TRACKS</p>
+      <iframe loading="lazy" title="Candadismo — Bim Bom Bam" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/deprerreo/candadismo-bim-bom-bam-1&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+      <iframe loading="lazy" title="LMiranda x Malandra — Escúchala" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+      <iframe loading="lazy" title="Candadismo &amp; L’Miranda — Pinocho" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
+      <iframe loading="lazy" title="Bim Bom Bam (Gitano del Futuro remix)" src="https://w.soundcloud.com/player/?url=https%3A//soundcloud.com/deprerreo/candadismo-bim-bom-bam-remix-by-gitano-del-futuro&color=%23a0a5ab&auto_play=false&hide_related=true&show_comments=false&show_user=true&show_reposts=false&visual=false"></iframe>
     </div>
-    <p class="mono small dj1__copy">© <span id="year">2026</span> Marta Cruz Ortiz · Barcelona</p>
+  </div>
+
+  <p class="mono label videos-label"><span class="en">LIVE SETS</span><span class="es">SETS EN VÍDEO</span></p>
+  <div class="videos">
+    <div class="video"><iframe loading="lazy" title="Candadismo live set" src="https://www.youtube-nocookie.com/embed/iFm9CkrgnnI?start=2543" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+    <div class="video"><iframe loading="lazy" title="Candadismo — Deprerreo — No Request" src="https://www.youtube-nocookie.com/embed/LaVY-rOEPG4?start=1270" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
   </div>
 </section>
+
+<!-- ========== CONTACT ========== -->
+<footer class="contact contact--dark" id="contact">
+  <p class="mono kicker"><span class="en">Bookings</span><span class="es">Contrataciones</span></p>
+  <a class="display contact__mail" href="mailto:deprerreoforever@gmail.com">deprerreoforever<wbr>@gmail.com</a>
+  <div class="contact__links mono">
+    <a href="https://www.instagram.com/candadismo/" target="_blank" rel="noopener">Instagram @candadismo ↗</a>
+    <a href="https://soundcloud.com/candadismo" target="_blank" rel="noopener">SoundCloud ↗</a>
+    <a href="https://www.mixcloud.com/candadismo/" target="_blank" rel="noopener">Mixcloud ↗</a>
+  </div>
+  <p class="mono small">© <span id="year">2026</span> Marta Cruz Ortiz · Barcelona</p>
+</footer>
 
 </div>
 <script src="https://w.soundcloud.com/player/api.js"></script>
