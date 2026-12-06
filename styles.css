@@ -898,12 +898,36 @@ body { padding-top: var(--ph); }
 .tv.is-on .tv__glow { box-shadow: 0 0 70px 14px rgba(200,225,235,.22); }
 /* el dibujo de siempre (Portfolio IA / ai / Candadismo) solo al pasar el ratón */
 @media (hover: none) { .tv__on { animation: none !important; opacity: 0 !important; } }
+/* Portada sin logo arriba: tele y CDJ más grandes (misma altura) */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.gate .tv { width: clamp(220px, 27vw, 430px); }
+.gate .cdj { width: clamp(179px, 21.9vw, 349px); aspect-ratio: 1320 / 1540; }
+.gate__doors { padding-top: 0 !important; margin-top: -2vh; }
 /* plato (CDJ vista cenital): el anillo del plato gira; el display central y la luz se quedan quietos */
-.gate .cdj { width: clamp(153px, 17.88vw, 281px); aspect-ratio: 1700 / 1840; }
-.cdj__jog { position: absolute; left: 27.353%; top: 36.674%; width: 46.588%; aspect-ratio: 1; pointer-events: none; }
+.cdj__jog { position: absolute; left: 27.614%; top: 39.039%; width: 44.848%; aspect-ratio: 1; pointer-events: none; }
 .cdj__disc, .cdj__shade { position: absolute; inset: 0; background: center / 100% 100% no-repeat; }
-.cdj__disc { background-image: url(assets/img/cdj-top-disc.webp?v=1); animation: jog-spin 1.8s linear infinite; animation-play-state: paused; }
-.cdj__shade { background-image: url(assets/img/cdj-top-shade.webp?v=1); mix-blend-mode: multiply; }
+.cdj__disc { background-image: url(assets/img/cdj-screen-disc.webp?v=1); animation: jog-spin 1.8s linear infinite; animation-play-state: paused; }
+.cdj__shade { background-image: url(assets/img/cdj-screen-shade.webp?v=1); mix-blend-mode: multiply; }
+/* pantalla de la CDJ: logo en reposo; tema, tiempo y onda cuando suena música */
+.cdj__lcd { position: absolute; left: 30.53%; top: 6.169%; width: 39.015%; height: 17.662%; overflow: hidden; border-radius: 3px; pointer-events: none; container-type: size;
+  background: radial-gradient(ellipse at 50% 35%, rgba(22,38,50,.92), rgba(4,8,11,.96) 75%); box-shadow: inset 0 0 10px rgba(0,0,0,.85); font-family: var(--mono); color: #e4f4ff; }
+.cdj__lcd::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(118deg, rgba(255,255,255,.16) 0 16%, rgba(255,255,255,0) 32%), repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 1px, transparent 1px 3px); }
+.lcd__logo { position: absolute; inset: 16% 9%; background: url(assets/img/candadismo-logo.png?v=2) center / contain no-repeat; filter: grayscale(1) brightness(2.4) drop-shadow(0 0 3px rgba(150,210,255,.9)); opacity: .95; transition: opacity .5s; animation: lcd-breathe 4s ease-in-out infinite; }
+.lcd__play { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 8cqh 6cqw 9cqh; opacity: 0; transition: opacity .5s; }
+html.is-playing .lcd__logo { opacity: 0; }
+html.is-playing .lcd__play { opacity: 1; }
+.lcd__top { display: flex; justify-content: space-between; align-items: center; font-size: 12cqh; letter-spacing: .12em; }
+.lcd__top b { font-weight: 500; color: #0b0f12; background: #7fd3ff; padding: 1px 5px; border-radius: 2px; }
+.lcd__time { font-variant-numeric: tabular-nums; text-shadow: 0 0 6px rgba(127,211,255,.8); }
+.lcd__title { display: block; overflow: hidden; white-space: nowrap; font-size: 17cqh; letter-spacing: .04em; text-transform: uppercase; text-shadow: 0 0 6px rgba(200,235,255,.7); }
+.lcd__title span { display: inline-block; padding-left: 100%; animation: lcd-marquee 11s linear infinite; }
+.lcd__wave { position: relative; display: block; height: 26cqh; background: var(--wave) left center / 100% 100% no-repeat; opacity: .5; }
+.lcd__played { position: absolute; left: 0; top: 0; bottom: 0; width: 0; overflow: hidden; background: var(--wave-on) left center / var(--ww, 100px) 100% no-repeat; border-right: 1px solid #fff; box-shadow: 1px 0 6px #fff; }
+.lcd__wave { opacity: 1; }
+@keyframes lcd-marquee { to { transform: translateX(-100%); } }
+@keyframes lcd-breathe { 0%, 100% { filter: grayscale(1) brightness(2.3) drop-shadow(0 0 3px rgba(150,210,255,.85)); } 50% { filter: grayscale(1) brightness(2.6) drop-shadow(0 0 6px rgba(150,210,255,1)); } }
+@media (prefers-reduced-motion: reduce) { .lcd__title span, .lcd__logo { animation: none; } }
 html.is-playing .cdj__disc { animation-play-state: running; }
 @keyframes jog-spin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cdj__disc { animation: none; } }

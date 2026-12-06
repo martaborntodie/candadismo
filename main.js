@@ -22,10 +22,45 @@
     initProjects();
   }
 
+  /* Pantalla de la CDJ: muestra el tema del reproductor, el tiempo y una onda con el avance */
+  function waveSvg(seed, color) {
+    var h = 0; for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    var rnd = function () { h = (h * 1103515245 + 12345) >>> 0; return (h >>> 8) / 16777216; };
+    var bars = '', n = 90;
+    for (var k = 0; k < n; k++) {
+      var env = .35 + .65 * Math.abs(Math.sin(k / n * Math.PI * (2 + (seed.length % 3))));
+      var v = Math.max(.12, Math.min(1, env * (.45 + rnd() * .6)));
+      bars += '<rect x="' + (k * 4) + '" y="' + ((1 - v) * 20).toFixed(1) + '" width="2.6" height="' + (v * 40).toFixed(1) + '"/>';
+    }
+    return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 40" preserveAspectRatio="none"><g fill="' + color + '">' + bars + '</g></svg>') + '")';
+  }
+  var lcdTimer = null;
+  function initLcd() {
+    clearInterval(lcdTimer);
+    var lcd = document.querySelector('.gate .cdj__lcd'); if (!lcd) return;
+    var tEl = lcd.querySelector('.lcd__title span'), timeEl = lcd.querySelector('.lcd__time'),
+        wave = lcd.querySelector('.lcd__wave'), played = lcd.querySelector('.lcd__played'), lastTitle = '';
+    function upd() {
+      if (!lcd.isConnected) { clearInterval(lcdTimer); return; }
+      var pt = document.querySelector('.pl-title'), pm = document.querySelector('.pl-time'), pf = document.querySelector('.pl-fill');
+      var title = pt ? pt.textContent.trim() : '';
+      if (title && title !== lastTitle) {
+        lastTitle = title; tEl.textContent = title;
+        wave.style.setProperty('--wave', waveSvg(title, '#3a8fd0'));
+        wave.style.setProperty('--wave-on', waveSvg(title, '#bfe9ff'));
+      }
+      if (pm) timeEl.textContent = pm.textContent;
+      played.style.width = pf ? (pf.style.width || '0%') : '0%';
+      wave.style.setProperty('--ww', wave.offsetWidth + 'px');
+    }
+    upd(); lcdTimer = setInterval(upd, 250);
+  }
+
   /* Portada: la tele se enciende al segundo y reproduce el montaje; el plato se escala con la CDJ */
   var tvTimer = null, tvVisBound = false;
   function initLanding() {
     clearTimeout(tvTimer);
+    initLcd();
     var tv = document.querySelector('.gate .tv');
     if (!tv) return;
     var v = tv.querySelector('.tv__video');
