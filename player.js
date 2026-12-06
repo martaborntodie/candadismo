@@ -5,7 +5,7 @@
     { url: "https://soundcloud.com/deprerreo/candadismo-bim-bom-bam-1", title: "Bim Bom Bam", kind: "track" },
     { url: "https://soundcloud.com/deprerreo/lmiranda-x-malandra-escuchala", title: "LMiranda x Malandra — Escúchala", kind: "track" },
     { url: "https://soundcloud.com/deprerreo/sorry-kitten-candadismo-lmiranda-ibn-itaka", title: "Sorry Kitten — Candadismo, LMiranda, Ibn Itaka", kind: "track" },
-    { url: "https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35", title: "Pikoteo", kind: "track" },
+    { url: "https://soundcloud.com/pikoteo/5f3d3866-4453-4344-b79f-68c1a0aa5e35", title: "Pinocho — Candadismo & L’Miranda", kind: "track" },
     { url: "https://soundcloud.com/deprerreo/sets/ep-bim-bom-bam-remixes", title: "EP Bim Bom Bam (Remixes)", kind: "track" },
     { url: "https://soundcloud.com/globalc0re/lmiranda-x-candadismo-x-kruela-x-malandra-marcha-marcha-16", title: "LMiranda x Candadismo x Kruela x Malandra — Marcha Marcha 16", kind: "track" },
     { url: "https://soundcloud.com/candadismo/pin-pon-pan-pun", title: "Pin Pon Pan Pun", kind: "track" },
