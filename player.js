@@ -109,6 +109,22 @@
       callback: function () { refreshSound(); if (autoplay) widget.play(); }
     });
   }
+  /* Reproducir desde la lista de la página de DJ (enlaces con data-play) en este mismo reproductor */
+  function playUrl(url, title) {
+    var i = -1;
+    TRACKS.forEach(function (t, k) { if (t.url === url) i = k; });
+    if (i >= 0) { loadTrack(i, true); return; }
+    fill.style.width = '0%'; timeEl.textContent = '0:00'; titleEl.textContent = title || '';
+    widget.load(url, { auto_play: true, visual: false, callback: function () { refreshSound(); widget.play(); } });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[data-play]') : null;
+    if (!a || !widget) return; /* sin reproductor: el enlace abre SoundCloud */
+    e.preventDefault();
+    playUrl(a.getAttribute('data-play'), a.getAttribute('data-title'));
+    Array.prototype.forEach.call(document.querySelectorAll('a[data-play].is-playing'), function (x) { x.classList.remove('is-playing'); });
+    a.classList.add('is-playing');
+  });
   function toggleList(force) {
     var open = typeof force === 'boolean' ? force : list.hidden;
     list.hidden = !open; listBtn.setAttribute('aria-expanded', open);
