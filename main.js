@@ -19,6 +19,7 @@
     initLanding();
     initMesa();
     if (window.initOracle) window.initOracle();
+    if (window.initRb) window.initRb();
     initProjects();
   }
 
