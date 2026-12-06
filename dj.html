@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Red+Hat+Display:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400;1,900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=56">
+<link rel="stylesheet" href="styles.css?v=59">
 </head>
 <body class="page-dj page-rb">
 <div id="player" class="player"></div>
@@ -46,15 +46,8 @@
     <div class="rb-fx__unit"><span class="rb-fx__id">FX2</span><span class="rb-fx__btns"><b class="is-on">1</b><b>2</b><b>S</b><b>3</b><b>4</b><b>M</b></span><span class="rb-fx__slot"><span class="rb-fx__name">REGGAETON <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">LATINCORE <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">TRANCE <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__slot"><span class="rb-fx__name">TRIBAL <i>⌃⌄</i></span><span class="rb-fx__ctl"><span class="rb-knob"></span><i>‹</i> 1/1 <i>›</i></span></span><span class="rb-fx__auto">AUTO MODE<small><b>AUTO</b> TAP</small></span></div>
   </section>
 
-  <!-- forma de onda grande -->
-  <section class="rb-wave" title="Play / Pause">
-    <canvas class="rb-wave__cv"></canvas>
-    <span class="rb-wave__lab rb-wave__lab--1">2 · <b class="rb-np-title">—</b></span>
-    <button class="rb-wave__press" type="button"><span class="en">▶ PRESS PLAY</span><span class="es">▶ DALE AL PLAY</span></button>
-  </section>
-
-  <!-- decks -->
-  <section class="rb-decks">
+  <!-- lo principal: descripción y fotos -->
+  <section class="rb-main">
     <div class="rb-deck rb-deck--1">
       <div class="rb-deck__head">
         <span class="rb-num">1</span>
@@ -79,7 +72,7 @@
           </div>
         </div>
         <div class="rb-hot">
-          <p class="mono rb-lbl"><span>HOT CUE</span> <span class="en">· UPCOMING DATES</span><span class="es">· PRÓXIMAS FECHAS</span></p>
+          <p class="mono rb-lbl"><span class="en">UPCOMING DATES</span><span class="es">PRÓXIMAS FECHAS</span></p>
           <ul class="rb-hot__list">
             <li class="is-set"><i class="rb-hc rb-hc--a">A</i><b>16.01</b><span>TBA</span></li>
             <li class="is-set"><i class="rb-hc rb-hc--b">B</i><b>28.01</b><span>TBA</span></li>
@@ -88,7 +81,48 @@
         </div>
       </div>
     </div>
+    <aside class="rb-video">
+      <p class="rb-video__bar"><span>VIDEO</span><button class="rb-video__back" type="button" hidden>◀ <span class="en">PHOTOS</span><span class="es">FOTOS</span></button></p>
+      <div class="rb-video__screen">
+        <div class="dj__hero">
+    <div class="slides" data-slides>
+      <img class="is-active" src="assets/img/dj-01.jpg" alt="Candadismo" style="object-position:62% 40%" decoding="async">
+      <img src="assets/img/dj-02.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
+      <video src="assets/video/dj-razzmatazz.mp4" poster="assets/video/dj-razzmatazz.jpg" muted playsinline preload="none" data-ratio="1280/720"></video>
+      <img src="assets/img/dj-03.jpg" alt="Candadismo" style="object-position:51% 40%" decoding="async">
+      <img src="assets/img/dj-04.jpg" alt="Candadismo" style="object-position:center 50%" decoding="async">
+      <img src="assets/img/dj-15.jpg" alt="Candadismo" decoding="async">
+      <img src="assets/img/dj-05.jpg" alt="Candadismo" style="object-position:center 45%" decoding="async">
+      <img src="assets/img/dj-06.jpg" alt="Candadismo" style="object-position:center 30%" decoding="async">
+      <video src="assets/video/dj-theclub.mp4" poster="assets/video/dj-theclub.jpg" muted playsinline preload="none" data-ratio="720/960"></video>
+      <img src="assets/img/dj-07.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
+      <img src="assets/img/dj-08.jpg" alt="Candadismo" style="object-position:62% 40%" decoding="async">
+      <img src="assets/img/dj-09.jpg" alt="Candadismo" style="object-position:center 30%" decoding="async">
+      <img src="assets/img/dj-10.jpg" alt="Candadismo" style="object-position:55% 40%" decoding="async">
+      <img src="assets/img/dj-16.jpg" alt="Candadismo" decoding="async">
+      <video src="assets/video/dj-video-2.mp4" poster="assets/video/dj-video-2.jpg" muted playsinline preload="none" data-ratio="480/608"></video>
+      <img src="assets/img/dj-11.jpg" alt="Candadismo" style="object-position:49% 40%" decoding="async">
+      <img src="assets/img/dj-12.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
+      <img src="assets/img/dj-13.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
+      <img src="assets/img/dj-14.jpg" alt="Candadismo" style="object-position:center 35%" decoding="async">
+      <img src="assets/img/dj-portrait.jpg" alt="Candadismo" style="object-position:12% 50%" decoding="async">
+    </div>
+    <div class="slides__dots" aria-hidden="true"></div>
+        </div>
+        <div class="rb-video__yt" hidden></div>
+      </div>
+    </aside>
+  </section>
 
+  <!-- forma de onda grande -->
+  <section class="rb-wave" title="Play / Pause">
+    <canvas class="rb-wave__cv"></canvas>
+    <span class="rb-wave__lab rb-wave__lab--1">2 · <b class="rb-np-title">—</b></span>
+    <button class="rb-wave__press" type="button"><span class="en">▶ PRESS PLAY</span><span class="es">▶ DALE AL PLAY</span></button>
+  </section>
+
+  <!-- decks -->
+  <section class="rb-decks">
     <div class="rb-mixer" aria-hidden="true">
       <div class="rb-mx__ch"><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>TRIM</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>HIGH</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>MID</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>LOW</small></span><b class="rb-mx__cue">CUE</b><span class="rb-mx__fader"><span class="rb-vu"><i></i></span><span class="rb-mx__cap"></span></span></div>
       <div class="rb-mx__ch"><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>TRIM</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>HIGH</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>MID</small></span><span class="rb-mx__k"><span class="rb-knob rb-knob--s"></span><small>LOW</small></span><b class="rb-mx__cue">CUE</b><span class="rb-mx__fader"><span class="rb-vu rb-vu--2"><i></i></span><span class="rb-mx__cap"></span></span></div>
@@ -171,37 +205,7 @@
         <div class="rb-row rb-row--live"><span class="rb-c rb-c--n">2</span><button class="rb-live" type="button" data-yt="LaVY-rOEPG4" data-start="1270"><span class="rb-thumb" style="background-image:url(https://i.ytimg.com/vi/LaVY-rOEPG4/mqdefault.jpg)"><i>▶</i></span><span class="rb-c rb-c--t"><b>Candadismo — Deprerreo — No Request</b><small><span class="en">Play in the video window</span><span class="es">Ver en la ventana de vídeo</span></small></span></button><span class="rb-c rb-c--s"><a href="https://www.youtube.com/watch?v=LaVY-rOEPG4&amp;t=1270s" target="_blank" rel="noopener">YouTube ↗</a></span></div>
       </div>
     </div>
-    <aside class="rb-video">
-      <p class="rb-video__bar"><span>VIDEO</span><button class="rb-video__back" type="button" hidden>◀ <span class="en">PHOTOS</span><span class="es">FOTOS</span></button></p>
-      <div class="rb-video__screen">
-        <div class="dj__hero">
-    <div class="slides" data-slides>
-      <img class="is-active" src="assets/img/dj-01.jpg" alt="Candadismo" style="object-position:62% 40%" decoding="async">
-      <img src="assets/img/dj-02.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
-      <video src="assets/video/dj-razzmatazz.mp4" poster="assets/video/dj-razzmatazz.jpg" muted playsinline preload="none" data-ratio="1280/720"></video>
-      <img src="assets/img/dj-03.jpg" alt="Candadismo" style="object-position:51% 40%" decoding="async">
-      <img src="assets/img/dj-04.jpg" alt="Candadismo" style="object-position:center 50%" decoding="async">
-      <img src="assets/img/dj-15.jpg" alt="Candadismo" decoding="async">
-      <img src="assets/img/dj-05.jpg" alt="Candadismo" style="object-position:center 45%" decoding="async">
-      <img src="assets/img/dj-06.jpg" alt="Candadismo" style="object-position:center 30%" decoding="async">
-      <video src="assets/video/dj-theclub.mp4" poster="assets/video/dj-theclub.jpg" muted playsinline preload="none" data-ratio="720/960"></video>
-      <img src="assets/img/dj-07.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
-      <img src="assets/img/dj-08.jpg" alt="Candadismo" style="object-position:62% 40%" decoding="async">
-      <img src="assets/img/dj-09.jpg" alt="Candadismo" style="object-position:center 30%" decoding="async">
-      <img src="assets/img/dj-10.jpg" alt="Candadismo" style="object-position:55% 40%" decoding="async">
-      <img src="assets/img/dj-16.jpg" alt="Candadismo" decoding="async">
-      <video src="assets/video/dj-video-2.mp4" poster="assets/video/dj-video-2.jpg" muted playsinline preload="none" data-ratio="480/608"></video>
-      <img src="assets/img/dj-11.jpg" alt="Candadismo" style="object-position:49% 40%" decoding="async">
-      <img src="assets/img/dj-12.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
-      <img src="assets/img/dj-13.jpg" alt="Candadismo" style="object-position:center 40%" decoding="async">
-      <img src="assets/img/dj-14.jpg" alt="Candadismo" style="object-position:center 35%" decoding="async">
-      <img src="assets/img/dj-portrait.jpg" alt="Candadismo" style="object-position:12% 50%" decoding="async">
-    </div>
-    <div class="slides__dots" aria-hidden="true"></div>
-        </div>
-        <div class="rb-video__yt" hidden></div>
-      </div>
-    </aside>
+
   </section>
 
   <footer class="rb-foot" id="contact">
@@ -214,7 +218,7 @@
 <script src="https://w.soundcloud.com/player/api.js"></script>
 <script src="player.js?v=4"></script>
 <script src="oracle.js?v=36"></script>
-<script src="rb.js?v=4"></script>
+<script src="rb.js?v=6"></script>
 <script src="main.js?v=31"></script>
 </body>
 </html>

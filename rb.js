@@ -80,7 +80,7 @@
         if (html.classList.contains('is-playing')) { var pp = document.querySelector('.pl-play'); if (pp) pp.click(); }
         yt.innerHTML = '<iframe title="Candadismo live set" src="https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?start=' + b.dataset.start + '&autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';
         yt.hidden = false; hero.hidden = true; back.hidden = false;
-        if (window.innerWidth < 900) rb.querySelector('.rb-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        rb.querySelector('.rb-video').scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     });
     back.addEventListener('click', function () { yt.innerHTML = ''; yt.hidden = true; hero.hidden = false; back.hidden = true; });
@@ -162,6 +162,7 @@
       }
       if (playing) { pos += SPEED * dt; dirty = true; }
       ovOn.style.width = (pf ? (parseFloat(pf.style.width) || 0) : 0).toFixed(2) + '%';
+      if (ovw.clientWidth && ovOn._w !== ovw.clientWidth) { ovOn._w = ovw.clientWidth; ovOn.style.backgroundSize = ovw.clientWidth + 'px 100%'; }
       if (dirty) { draw(); dirty = false; }
       raf = requestAnimationFrame(frame);
     }
