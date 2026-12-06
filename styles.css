@@ -1234,3 +1234,10 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
 }
 .rb-ovw__on { background-position: left center; background-repeat: no-repeat; filter: brightness(1.5) saturate(1.2); }
 @media (max-width: 720px) { .rb-hot__list li:not(.is-set) { display: none; } }
+/* bio justificada (bordes rectos a los dos lados) y elementos alineados al mismo margen */
+.rb-info p:not(.rb-lbl) { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; }
+.rb-info p.en { hyphens: auto; } 
+@media (max-width: 720px) {
+  .rb-main .rb-deck--1 .rb-deck__time { grid-column: 1 / -1; text-align: left; padding-top: 4px; }
+  .rb-main .rb-deck--1 .rb-deck__time b, .rb-main .rb-deck--1 .rb-deck__time small { display: inline; margin-right: 10px; }
+}
