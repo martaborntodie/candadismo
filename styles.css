@@ -943,3 +943,8 @@ html.is-playing .cdj__disc { animation-play-state: running; }
 .dice-layer.is-3d .die img { opacity: 0; }
 /* Logo de la portada: enlaza a Instagram (se puede seguir arrastrando) */
 .gate__iglink { display: inline-block; color: inherit; text-decoration: none; -webkit-user-drag: none; }
+
+/* Pantalla de la CDJ: apagada al abrir (se ve el cristal de la foto) y se enciende a los 2 s con parpadeo */
+.cdj__lcd { opacity: 0; }
+.cdj__lcd.is-on { animation: crt-on 1.2s steps(1, end) forwards; }
+@media (prefers-reduced-motion: reduce) { .cdj__lcd.is-on { animation: none; opacity: 1; } }

@@ -34,10 +34,12 @@
     }
     return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 40" preserveAspectRatio="none"><g fill="' + color + '">' + bars + '</g></svg>') + '")';
   }
-  var lcdTimer = null;
+  var lcdTimer = null, lcdOn = null;
   function initLcd() {
-    clearInterval(lcdTimer);
+    clearInterval(lcdTimer); clearTimeout(lcdOn);
     var lcd = document.querySelector('.gate .cdj__lcd'); if (!lcd) return;
+    /* la pantalla se enciende a los 2 segundos de abrir la página */
+    lcdOn = setTimeout(function () { if (lcd.isConnected) lcd.classList.add('is-on'); }, 2000);
     var tEl = lcd.querySelector('.lcd__title span'), timeEl = lcd.querySelector('.lcd__time'),
         wave = lcd.querySelector('.lcd__wave'), played = lcd.querySelector('.lcd__played'), lastTitle = '';
     function upd() {
