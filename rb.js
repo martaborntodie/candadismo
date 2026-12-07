@@ -122,19 +122,21 @@
         if (!jd) return; var tot = jd.total, fast = jd.speed || 0; jd = null; jog.classList.remove('is-grab');
         var P = window.CandPlayer, live = html.classList.contains('is-playing') && P && P.duration();
         if (Math.abs(tot) < 6) { spin(1); return; }
+        /* spinback: soltar el plato girando hacia atrás con impulso */
+        if (tot < -25 && fast < -0.2) { spinBack(fast); if (live) P.seekMs(P.position() + tot / 360 * 3000 - 6000); return; }
         if (!live) { spin(tot > 0 ? 1 : -1); return; }
-        /* con música: el plato mueve el tema (1 vuelta = 3 s); hacia atrás rápido = spinback */
-        var ms = P.position() + tot / 360 * 3000;
-        if (tot < -60 && fast < -0.6) { ms -= 4000; spinBack(); } else { setRot(0); }
-        P.seekMs(ms);
+        /* con música: el plato mueve el tema (1 vuelta = 3 s) */
+        P.seekMs(P.position() + tot / 360 * 3000); setRot(0);
       };
-      var spinBack = function () {
-        spinning = true; var from = rot, to = rot - 900, t0 = performance.now(), D = 700, swapped = false;
+      var spinBack = function (v) {
+        var turns = Math.min(5, Math.max(2.5, Math.abs(v || 1) * 3));
+        spinning = true; jog.classList.add('is-spinback'); hero.classList.add('is-spinback');
+        var from = rot, to = rot - 360 * turns, t0 = performance.now(), D = 900 + turns * 120, swapped = false;
         (function step(now) {
           var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 2);
           setRot(from + (to - from) * e);
           if (!swapped && t > .5) { swapped = true; goSlide(-1); }
-          if (t < 1) requestAnimationFrame(step); else { setRot(0); spinning = false; }
+          if (t < 1) requestAnimationFrame(step); else { setRot(0); spinning = false; jog.classList.remove('is-spinback'); hero.classList.remove('is-spinback'); }
         })(t0);
       };
       jog.addEventListener('pointerup', endJog);

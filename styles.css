@@ -1354,3 +1354,6 @@ html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation-play-state:
 @media (max-width: 720px) { .rb-jogview { top: calc(37px + (100vw - 96px) / 2); } }
 /* las fotos ya no giran con la música */
 .rb .rb-main .rb-video .dj__hero .slides, html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation: none; }
+/* spinback: la foto se emborrona un poco mientras vuelve girando */
+.rb .rb-main .rb-video .dj__hero.is-spinback .slides { filter: blur(1.5px) brightness(1.1); }
+.rb-jogview.is-spinback .rb-jogview__led { border-top-color: #ffa31a; border-right-color: rgba(255,163,26,.4); filter: drop-shadow(0 0 6px rgba(255,163,26,.9)); }
