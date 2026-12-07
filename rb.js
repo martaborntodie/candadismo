@@ -88,7 +88,7 @@
       var setRot = function (a) { rot = a; hero.style.setProperty('--rot', a + 'deg'); jog.style.setProperty('--rot', a + 'deg'); };
       var angAt = function (e) { var r = hero.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
       var goSlide = function (dir) {
-        if (dir > 0) { sbox.onclick && sbox.onclick(); return; }
+        if (dir > 0) { nextSlide && nextSlide(); return; }
         var items = sbox.children, n = items.length, i = 0;
         for (var k = 0; k < n; k++) if (items[k].classList.contains('is-active')) i = k;
         var dots = hero.querySelectorAll('.slides__dots button'); if (dots[(i - 1 + n) % n]) dots[(i - 1 + n) % n].click();
@@ -102,6 +102,9 @@
           if (t < 1) requestAnimationFrame(step); else { setRot(0); spinning = false; }
         })(t0);
       };
+      /* tocar la foto (el centro del plato) también la cambia girando */
+      var nextSlide = sbox.onclick;
+      sbox.onclick = function () { if (!spinning) spin(1); };
       jog.addEventListener('pointerdown', function (e) {
         if (spinning) return;
         jd = { a: angAt(e), last: angAt(e), total: 0 };
