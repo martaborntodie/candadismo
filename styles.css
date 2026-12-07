@@ -1371,3 +1371,27 @@ html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation-play-state:
 .rb-cue:hover > i { transform: scale(1.25); }
 .rb-wave { overflow: visible; }
 .rb-wave__press { right: 10px; bottom: auto; top: 50%; transform: translateY(-50%); padding: 6px 10px; font-size: 10px; }
+
+/* ===== Móvil (DJ): identidad arriba, plato con controles, onda, bio y lista. Sin duplicados ===== */
+@media (max-width: 720px) {
+  .rb { display: flex; flex-direction: column; }
+  .rb-main, .rb-main .rb-deck--1 { display: contents; }
+  .rb-top { order: 1; }
+  .rb-main .rb-deck--1 .rb-deck__head { order: 2; background: var(--rb-p); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 18px 14px 14px; border-bottom: 1px solid #000; }
+  .rb-main .rb-deck--1 .rb-art { width: 64px; height: 64px; border-radius: 50%; order: -1; }
+  .rb-main .rb-deck--1 .rb-deck__track { display: flex; flex-direction: column; align-items: center; }
+  .rb-logo { height: 46px; }
+  .rb-main .rb-deck--1 .rb-deck__time { grid-column: auto; text-align: center; padding-top: 0; }
+  .rb-main .rb-video { order: 3; border-bottom: 1px solid #000; }
+  .rb-wave { order: 4; height: 64px; }
+  .rb-wave__press { display: none; }
+  .rb-main .rb-deck--1 .rb-deck__body--1 { order: 5; background: var(--rb-p); padding: 18px 16px 20px; }
+  .rb-decks { display: none; }
+  .rb-browser { order: 6; }
+  .rb-foot { order: 7; }
+  .rb-links { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rb-links a { text-align: center; padding: 10px 8px; }
+  .rb-tags { margin-top: 6px; }
+  .rb-video__bar { justify-content: center; }
+  .rb-jc { grid-template-columns: auto minmax(0, 1fr) auto; }
+}
