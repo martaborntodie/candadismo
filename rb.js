@@ -37,6 +37,15 @@
     return 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 ' + h + '" preserveAspectRatio="none">' + s + '</svg>') + '")';
   }
 
+  /* Comentarios de SoundCloud como cues en la onda. Clave: un trozo del título del tema (en minúsculas).
+     Cada comentario: [tiempo "m:ss", usuario, texto]. */
+  var COMMENTS = {
+  };
+  function commentsFor(title) {
+    var t = (title || '').toLowerCase(), best = null;
+    Object.keys(COMMENTS).forEach(function (k) { if (t.indexOf(k) >= 0 && (!best || k.length > best.length)) best = k; });
+    return best ? COMMENTS[best] : [];
+  }
   window.initRb = function () {
     cancelAnimationFrame(raf);
     var rb = document.querySelector('.rb'); if (!rb) return;
@@ -224,6 +233,27 @@
       ctx.fillStyle = '#e8343a'; ctx.fillRect(cx - 1, 0, 2, H);
       ctx.fillStyle = '#ffa31a'; ctx.beginPath(); ctx.moveTo(cx - 6, 0); ctx.lineTo(cx + 6, 0); ctx.lineTo(cx, 8); ctx.fill();
     }
+    /* marcas de comentarios */
+    var cueLayer = document.createElement('div'); cueLayer.className = 'rb-wave__cues'; wave.appendChild(cueLayer);
+    var cues = [];
+    function buildCues(list) {
+      cueLayer.innerHTML = ''; cues = [];
+      list.forEach(function (c) {
+        var p = String(c[0]).split(':').map(Number), sec = p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p[0] * 60 + p[1];
+        var el = document.createElement('span'); el.className = 'rb-cue';
+        el.innerHTML = '<i>' + (c[1] || '?').charAt(0).toUpperCase() + '</i><span class="rb-cue__tip"><b>' + c[1] + '</b> <em>' + c[0] + '</em><br>' + c[2] + '</span>';
+        cueLayer.appendChild(el); cues.push({ el: el, x: sec * SPEED });
+      });
+    }
+    function placeCues() {
+      var cx = Math.round(W * .5);
+      for (var i = 0; i < cues.length; i++) {
+        var x = cx + cues[i].x - pos, c = cues[i].el;
+        if (x < -20 || x > W + 20) { c.style.display = 'none'; continue; }
+        c.style.display = ''; c.style.transform = 'translateX(' + x.toFixed(1) + 'px)';
+        c.classList.toggle('is-past', x < cx);
+      }
+    }
     size();
     var ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null;
     if (ro) ro.observe(cv); else window.addEventListener('resize', size);
@@ -263,7 +293,7 @@
       var pt = document.querySelector('.pl-title'), pm = document.querySelector('.pl-time'), pf = document.querySelector('.pl-fill');
       var t = pt ? pt.textContent.trim() : '';
       if (t && t !== curTitle && !/no disponible|unavailable/i.test(t)) {
-        curTitle = t; seed = fnv(t); pos = 0; lastSec = -1; dirty = true;
+        curTitle = t; seed = fnv(t); pos = 0; lastSec = -1; dirty = true; buildCues(commentsFor(t));
         Array.prototype.forEach.call(npTitles, function (e) { e.textContent = t; });
       }
       var playing = html.classList.contains('is-playing');
@@ -279,7 +309,7 @@
         }
       }
       if (playing && !scrub) { pos += SPEED * dt; dirty = true; }
-      if (dirty) { draw(); dirty = false; }
+      if (dirty) { draw(); placeCues(); dirty = false; }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);

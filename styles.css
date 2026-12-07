@@ -1357,3 +1357,17 @@ html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation-play-state:
 /* spinback: la foto se emborrona un poco mientras vuelve girando */
 .rb .rb-main .rb-video .dj__hero.is-spinback .slides { filter: blur(1.5px) brightness(1.1); }
 .rb-jogview.is-spinback .rb-jogview__led { border-top-color: #ffa31a; border-right-color: rgba(255,163,26,.4); filter: drop-shadow(0 0 6px rgba(255,163,26,.9)); }
+
+/* onda más pequeña + comentarios como cues */
+.rb-wave { height: 84px; }
+@media (max-width: 720px) { .rb-wave { height: 70px; } }
+.rb-wave__cues { position: absolute; left: 0; right: 0; bottom: 3px; height: 16px; pointer-events: none; z-index: 3; }
+.rb-cue { position: absolute; left: -8px; bottom: 0; width: 16px; height: 16px; pointer-events: auto; cursor: default; }
+.rb-cue > i { display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #ff5500; color: #fff; font: 700 9px/1 var(--sans); font-style: normal; box-shadow: 0 0 0 1.5px #0b0b0c; }
+.rb-cue.is-past > i { background: #8a8d93; }
+.rb-cue__tip { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); width: max-content; max-width: 260px; padding: 6px 9px; background: #f2f3f5; color: #111; font: 400 12px/1.35 var(--sans); border-radius: 3px; box-shadow: 0 4px 14px rgba(0,0,0,.5); opacity: 0; visibility: hidden; transition: opacity .15s; white-space: normal; text-align: left; }
+.rb-cue__tip em { font-style: normal; color: #777; font-size: 11px; }
+.rb-cue:hover .rb-cue__tip { opacity: 1; visibility: visible; }
+.rb-cue:hover > i { transform: scale(1.25); }
+.rb-wave { overflow: visible; }
+.rb-wave__press { right: 10px; bottom: auto; top: 50%; transform: translateY(-50%); padding: 6px 10px; font-size: 10px; }
