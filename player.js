@@ -159,6 +159,7 @@
   window.CandPlayer = {
     duration: function () { return duration; },
     position: function () { return curMs; },
+    setVolume: function (v) { if (widget) widget.setVolume(v); },
     seekMs: function (ms) { if (!widget) return; ms = Math.max(0, duration ? Math.min(duration - 500, ms) : ms); curMs = ms; widget.seekTo(ms); if (duration) { fill.style.width = (ms / duration * 100) + '%'; timeEl.textContent = fmt(ms); } },
     seekFrac: seekFrac,
     preview: preview,

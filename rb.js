@@ -128,10 +128,42 @@
         /* con música: el plato mueve el tema (1 vuelta = 3 s) */
         P.seekMs(P.position() + tot / 360 * 3000); setRot(0);
       };
+      /* sonido de spinback sintetizado (Web Audio): barrido hacia abajo con "giros" y ruido de cinta */
+      var actx = null;
+      var spinSound = function (dur, turns) {
+        try {
+          actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+          if (actx.state === 'suspended') actx.resume();
+          var t = actx.currentTime, out = actx.createGain(); out.connect(actx.destination);
+          out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.5, t + 0.03);
+          out.gain.setValueAtTime(0.5, t + dur * 0.55); out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          /* "giros": modulación de volumen al ritmo de las vueltas, cada vez más lenta */
+          var trem = actx.createGain(); trem.connect(out);
+          var lfo = actx.createOscillator(), lfoG = actx.createGain(); lfo.type = 'sine';
+          lfo.frequency.setValueAtTime(turns / dur * 2.2, t); lfo.frequency.exponentialRampToValueAtTime(1.2, t + dur);
+          lfoG.gain.value = 0.45; trem.gain.value = 0.55; lfo.connect(lfoG); lfoG.connect(trem.gain);
+          /* tono que cae (como un vinilo frenando hacia atrás) */
+          var osc = actx.createOscillator(), og = actx.createGain(); osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(620, t); osc.frequency.exponentialRampToValueAtTime(38, t + dur);
+          var lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(2600, t); lp.frequency.exponentialRampToValueAtTime(180, t + dur);
+          og.gain.value = 0.35; osc.connect(lp); lp.connect(og); og.connect(trem);
+          /* ruido de cinta filtrado que también baja */
+          var len = Math.floor(actx.sampleRate * dur), buf = actx.createBuffer(1, len, actx.sampleRate), d = buf.getChannelData(0);
+          for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          var nz = actx.createBufferSource(); nz.buffer = buf;
+          var bp = actx.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 1.4;
+          bp.frequency.setValueAtTime(3200, t); bp.frequency.exponentialRampToValueAtTime(220, t + dur);
+          var ng = actx.createGain(); ng.gain.value = 0.55; nz.connect(bp); bp.connect(ng); ng.connect(trem);
+          lfo.start(t); osc.start(t); nz.start(t); lfo.stop(t + dur); osc.stop(t + dur); nz.stop(t + dur);
+        } catch (e) {}
+      };
       var spinBack = function (v) {
         var turns = Math.min(5, Math.max(2.5, Math.abs(v || 1) * 3));
         spinning = true; jog.classList.add('is-spinback'); hero.classList.add('is-spinback');
         var from = rot, to = rot - 360 * turns, t0 = performance.now(), D = 900 + turns * 120, swapped = false;
+        var P = window.CandPlayer, live = html.classList.contains('is-playing') && P;
+        spinSound(D / 1000, turns);
+        if (live && P.setVolume) { P.setVolume(0); setTimeout(function () { P.setVolume(100); }, D - 120); }
         (function step(now) {
           var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 2);
           setRot(from + (to - from) * e);
