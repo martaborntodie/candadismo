@@ -79,6 +79,46 @@
     });
     back.addEventListener('click', function () { yt.innerHTML = ''; yt.hidden = true; hero.hidden = false; back.hidden = true; });
 
+    /* plato de fotos: girar el borde (o tocarlo) hace girar la foto y pasa a la siguiente / anterior */
+    var jog = rb.querySelector('.rb-jogview'), sbox = hero && hero.querySelector('[data-slides]');
+    if (jog && sbox) {
+      var rot = 0, jd = null, spinning = false;
+      var setRot = function (a) { rot = a; hero.style.setProperty('--rot', a + 'deg'); jog.style.setProperty('--rot', a + 'deg'); };
+      var angAt = function (e) { var r = hero.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+      var goSlide = function (dir) {
+        if (dir > 0) { sbox.onclick && sbox.onclick(); return; }
+        var items = sbox.children, n = items.length, i = 0;
+        for (var k = 0; k < n; k++) if (items[k].classList.contains('is-active')) i = k;
+        var dots = hero.querySelectorAll('.slides__dots button'); if (dots[(i - 1 + n) % n]) dots[(i - 1 + n) % n].click();
+      };
+      var spin = function (dir) {
+        spinning = true; var from = rot, to = dir * 360, t0 = performance.now(), D = 650, swapped = false;
+        (function step(now) {
+          var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 3);
+          setRot(from + (to - from) * e);
+          if (!swapped && t > .35) { swapped = true; goSlide(dir); }
+          if (t < 1) requestAnimationFrame(step); else { setRot(0); spinning = false; }
+        })(t0);
+      };
+      jog.addEventListener('pointerdown', function (e) {
+        if (spinning) return;
+        jd = { a: angAt(e), last: angAt(e), total: 0 };
+        try { jog.setPointerCapture(e.pointerId); } catch (x) {}
+        jog.classList.add('is-grab'); e.preventDefault();
+      });
+      jog.addEventListener('pointermove', function (e) {
+        if (!jd) return;
+        var a = angAt(e), d = a - jd.last; if (d > 180) d -= 360; if (d < -180) d += 360;
+        jd.last = a; jd.total += d; setRot(jd.total);
+      });
+      var endJog = function () {
+        if (!jd) return; var tot = jd.total; jd = null; jog.classList.remove('is-grab');
+        if (Math.abs(tot) < 6) spin(1); else spin(tot > 0 ? 1 : -1);
+      };
+      jog.addEventListener('pointerup', endJog);
+      jog.addEventListener('pointercancel', function () { jd = null; jog.classList.remove('is-grab'); setRot(0); });
+    }
+
     /* transporte del deck 2 -> reproductor de arriba */
     rb.querySelector('.rb-btn--play').addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
     rb.querySelector('.rb-btn--cue').addEventListener('click', function () { var b = document.querySelector('.pl-prev'); if (b) b.click(); });
