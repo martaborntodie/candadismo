@@ -159,7 +159,7 @@
   window.CandPlayer = {
     duration: function () { return duration; },
     position: function () { return curMs; },
-    seekMs: function (ms) { if (widget && duration) { ms = Math.max(0, Math.min(duration - 500, ms)); curMs = ms; widget.seekTo(ms); } },
+    seekMs: function (ms) { if (!widget) return; ms = Math.max(0, duration ? Math.min(duration - 500, ms) : ms); curMs = ms; widget.seekTo(ms); if (duration) { fill.style.width = (ms / duration * 100) + '%'; timeEl.textContent = fmt(ms); } },
     seekFrac: seekFrac,
     preview: preview,
     setScrubbing: function (v) { dragging = v; root.classList.toggle('is-scrubbing', v); }

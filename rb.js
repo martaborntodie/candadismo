@@ -140,7 +140,11 @@
 
     /* transporte del deck 2 -> reproductor de arriba */
     var tap = function (sel, target) { Array.prototype.forEach.call(rb.querySelectorAll(sel), function (b) { b.addEventListener('click', function () { var t = document.querySelector(target); if (t) t.click(); }); }); };
-    tap('.rb-btn--play', '.pl-play'); tap('.rb-btn--cue', '.pl-prev'); tap('.rb-btn--prev', '.pl-prev'); tap('.rb-btn--next', '.pl-next');
+    tap('.rb-btn--play', '.pl-play'); tap('.rb-btn--prev', '.pl-prev'); tap('.rb-btn--next', '.pl-next');
+    /* CUE: vuelve al principio del tema que está puesto */
+    Array.prototype.forEach.call(rb.querySelectorAll('.rb-btn--cue'), function (b) {
+      b.addEventListener('click', function () { var P = window.CandPlayer; if (P && P.seekMs) P.seekMs(0); });
+    });
     var playBtns = rb.querySelectorAll('.rb-btn--play'), wasPlaying = null;
     rb.querySelector('.rb-wave__press').addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
 
