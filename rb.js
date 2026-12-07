@@ -126,8 +126,31 @@
     size();
     var ro = 'ResizeObserver' in window ? new ResizeObserver(size) : null;
     if (ro) ro.observe(cv); else window.addEventListener('resize', size);
-    /* tocar la onda = play / pausa */
-    wave.addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
+    /* la onda se arrastra para moverte por el tema; un toque sin arrastrar = play / pausa */
+    var scrub = null;
+    wave.addEventListener('pointerdown', function (e) {
+      if (e.target.closest('.rb-wave__press')) return;
+      scrub = { x: e.clientX, p: pos, moved: false };
+      try { wave.setPointerCapture(e.pointerId); } catch (x) {}
+    });
+    wave.addEventListener('pointermove', function (e) {
+      if (!scrub) return;
+      var dx = e.clientX - scrub.x;
+      if (!scrub.moved && Math.abs(dx) < 4) return;
+      if (!scrub.moved) { scrub.moved = true; wave.classList.add('is-scrubbing'); if (window.CandPlayer) CandPlayer.setScrubbing(true); }
+      pos = Math.max(0, scrub.p - dx); dirty = true;
+      var P = window.CandPlayer, d = P && P.duration();
+      if (d) P.preview(Math.min(1, pos / SPEED * 1000 / d));
+    });
+    function endScrub(e) {
+      if (!scrub) return;
+      var moved = scrub.moved; scrub = null; wave.classList.remove('is-scrubbing');
+      var P = window.CandPlayer;
+      if (!moved) { var b = document.querySelector('.pl-play'); if (b) b.click(); return; }
+      if (P) { P.setScrubbing(false); var d = P.duration(); if (d) { P.seekFrac(Math.min(1, pos / SPEED * 1000 / d)); lastSec = Math.floor(pos / SPEED); } }
+    }
+    wave.addEventListener('pointerup', endScrub);
+    wave.addEventListener('pointercancel', function () { scrub = null; wave.classList.remove('is-scrubbing'); if (window.CandPlayer) CandPlayer.setScrubbing(false); });
 
     /* sincronía con el reproductor */
     var npTitles = rb.querySelectorAll('.rb-np-title'), npTimes = rb.querySelectorAll('.rb-np-time'),
@@ -147,13 +170,13 @@
       if (pm) {
         Array.prototype.forEach.call(npTimes, function (e) { e.textContent = pm.textContent; });
         var sNow = secs(pm.textContent);
-        if (sNow !== lastSec) {                                /* el reproductor avisa cada segundo: corrige sin saltos */
+        if (sNow !== lastSec && !scrub) {                                /* el reproductor avisa cada segundo: corrige sin saltos */
           var want = sNow * SPEED;
           if (Math.abs(want - pos) > SPEED * 2.5) pos = want;   /* tema nuevo o salto en la barra */
           lastSec = sNow; dirty = true;
         }
       }
-      if (playing) { pos += SPEED * dt; dirty = true; }
+      if (playing && !scrub) { pos += SPEED * dt; dirty = true; }
       if (dirty) { draw(); dirty = false; }
       raf = requestAnimationFrame(frame);
     }

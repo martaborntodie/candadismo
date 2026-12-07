@@ -1267,3 +1267,21 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
   .rb-row .rb-c--l, .rb-row .rb-c--k { display: none; }
   .rb-row--v .rb-c--k { display: block; }
 }
+
+/* Visor de fotos y vídeos: el marco toma el formato de cada foto/vídeo (sin franjas negras) */
+.rb-main .rb-video__screen { --vh: clamp(460px, 62vh, 640px); height: var(--vh); min-height: 0; display: flex; align-items: center; justify-content: center; background: var(--rb-p); }
+.rb .rb-main .rb-video .dj__hero { position: relative; inset: auto; height: auto; aspect-ratio: var(--r, 4 / 5) !important; width: min(100%, calc(var(--vh) * var(--r, .8))); max-height: 100%; background: var(--rb-p); transition: width .5s ease, aspect-ratio .5s ease; }
+.rb .rb-main .rb-video .dj__hero .slides img, .rb .rb-main .rb-video .dj__hero .slides video { background: transparent; }
+@media (max-width: 720px) {
+  .rb-main .rb-video__screen { --vh: 75vh; height: auto; }
+}
+
+/* línea de tiempo arrastrable */
+.pl-bar { touch-action: none; }
+.pl-bar::after { inset: -12px 0; }
+.pl-fill { position: relative; }
+.pl-fill::after { content: ""; position: absolute; right: -6px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%; background: #f2f3f5; box-shadow: 0 0 6px rgba(255,255,255,.6); opacity: 0; transform: scale(.6); transition: opacity .15s, transform .15s; }
+.pl-bar:hover .pl-fill::after, .player.is-scrubbing .pl-fill::after { opacity: 1; transform: scale(1); }
+.player.is-scrubbing .pl-bar { height: 4px; }
+.rb-wave { cursor: grab; touch-action: pan-y; }
+.rb-wave.is-scrubbing { cursor: grabbing; }

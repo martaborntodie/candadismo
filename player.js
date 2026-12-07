@@ -136,11 +136,32 @@
   $('.pl-prev').addEventListener('click', function () { step(-1); });
   listBtn.addEventListener('click', function () { toggleList(); });
   document.addEventListener('click', function (e) { if (!root.contains(e.target)) toggleList(false); });
-  bar.addEventListener('click', function (e) {
+  /* barra de tiempo arrastrable (ratón y dedo) */
+  var dragging = false;
+  function fracAt(x) { var r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); }
+  function preview(f) { fill.style.width = (f * 100) + '%'; if (duration) timeEl.textContent = fmt(f * duration); }
+  function seekFrac(f) { if (widget && duration) widget.seekTo(duration * f); }
+  bar.addEventListener('pointerdown', function (e) {
     if (!widget || !duration) return;
-    var r = bar.getBoundingClientRect();
-    widget.seekTo(duration * Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)));
+    dragging = true; root.classList.add('is-scrubbing');
+    try { bar.setPointerCapture(e.pointerId); } catch (x) {}
+    preview(fracAt(e.clientX)); e.preventDefault();
   });
+  bar.addEventListener('pointermove', function (e) { if (dragging) preview(fracAt(e.clientX)); });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false; root.classList.remove('is-scrubbing');
+    seekFrac(fracAt(e.clientX));
+  }
+  bar.addEventListener('pointerup', endDrag);
+  bar.addEventListener('pointercancel', function () { dragging = false; root.classList.remove('is-scrubbing'); });
+  /* para otras partes de la web (la onda de la página de DJ) */
+  window.CandPlayer = {
+    duration: function () { return duration; },
+    seekFrac: seekFrac,
+    preview: preview,
+    setScrubbing: function (v) { dragging = v; root.classList.toggle('is-scrubbing', v); }
+  };
 
   function init() {
     if (!window.SC || !SC.Widget) { titleEl.textContent = 'SoundCloud no disponible'; return; }
@@ -157,6 +178,8 @@
       });
     });
     widget.bind(E.PLAY_PROGRESS, function (e) {
+      if (dragging) return;
+      if (e.currentPosition && !duration) widget.getDuration(function (d) { duration = d; });
       fill.style.width = (e.relativePosition * 100) + '%';
       timeEl.textContent = fmt(e.currentPosition);
     });
