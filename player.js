@@ -137,7 +137,7 @@
   listBtn.addEventListener('click', function () { toggleList(); });
   document.addEventListener('click', function (e) { if (!root.contains(e.target)) toggleList(false); });
   /* barra de tiempo arrastrable (ratón y dedo) */
-  var dragging = false;
+  var dragging = false, curMs = 0;
   function fracAt(x) { var r = bar.getBoundingClientRect(); return Math.min(1, Math.max(0, (x - r.left) / r.width)); }
   function preview(f) { fill.style.width = (f * 100) + '%'; if (duration) timeEl.textContent = fmt(f * duration); }
   function seekFrac(f) { if (widget && duration) widget.seekTo(duration * f); }
@@ -158,6 +158,8 @@
   /* para otras partes de la web (la onda de la página de DJ) */
   window.CandPlayer = {
     duration: function () { return duration; },
+    position: function () { return curMs; },
+    seekMs: function (ms) { if (widget && duration) { ms = Math.max(0, Math.min(duration - 500, ms)); curMs = ms; widget.seekTo(ms); } },
     seekFrac: seekFrac,
     preview: preview,
     setScrubbing: function (v) { dragging = v; root.classList.toggle('is-scrubbing', v); }
@@ -180,7 +182,7 @@
     widget.bind(E.PLAY_PROGRESS, function (e) {
       if (dragging) return;
       if (e.currentPosition && !duration) widget.getDuration(function (d) { duration = d; });
-      fill.style.width = (e.relativePosition * 100) + '%';
+      curMs = e.currentPosition; fill.style.width = (e.relativePosition * 100) + '%';
       timeEl.textContent = fmt(e.currentPosition);
     });
   }

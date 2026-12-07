@@ -83,6 +83,8 @@
     var jog = rb.querySelector('.rb-jogview'), sbox = hero && hero.querySelector('[data-slides]');
     if (jog && sbox) {
       var rot = 0, jd = null, spinning = false;
+      var placeJog = function () { jog.style.top = (hero.offsetTop + hero.offsetHeight / 2) + 'px'; jog.style.left = (hero.offsetLeft + hero.offsetWidth / 2) + 'px'; };
+      placeJog(); if ('ResizeObserver' in window) new ResizeObserver(placeJog).observe(hero); else window.addEventListener('resize', placeJog);
       var setRot = function (a) { rot = a; hero.style.setProperty('--rot', a + 'deg'); jog.style.setProperty('--rot', a + 'deg'); };
       var angAt = function (e) { var r = hero.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
       var goSlide = function (dir) {
@@ -109,19 +111,37 @@
       jog.addEventListener('pointermove', function (e) {
         if (!jd) return;
         var a = angAt(e), d = a - jd.last; if (d > 180) d -= 360; if (d < -180) d += 360;
+        var now = performance.now(), dtm = Math.max(1, now - (jd.t || now - 16));
+        jd.speed = d / dtm; jd.t = now;
         jd.last = a; jd.total += d; setRot(jd.total);
       });
       var endJog = function () {
-        if (!jd) return; var tot = jd.total; jd = null; jog.classList.remove('is-grab');
-        if (Math.abs(tot) < 6) spin(1); else spin(tot > 0 ? 1 : -1);
+        if (!jd) return; var tot = jd.total, fast = jd.speed || 0; jd = null; jog.classList.remove('is-grab');
+        var P = window.CandPlayer, live = html.classList.contains('is-playing') && P && P.duration();
+        if (Math.abs(tot) < 6) { spin(1); return; }
+        if (!live) { spin(tot > 0 ? 1 : -1); return; }
+        /* con música: el plato mueve el tema (1 vuelta = 3 s); hacia atrás rápido = spinback */
+        var ms = P.position() + tot / 360 * 3000;
+        if (tot < -60 && fast < -0.6) { ms -= 4000; spinBack(); } else { setRot(0); }
+        P.seekMs(ms);
+      };
+      var spinBack = function () {
+        spinning = true; var from = rot, to = rot - 900, t0 = performance.now(), D = 700, swapped = false;
+        (function step(now) {
+          var t = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - t, 2);
+          setRot(from + (to - from) * e);
+          if (!swapped && t > .5) { swapped = true; goSlide(-1); }
+          if (t < 1) requestAnimationFrame(step); else { setRot(0); spinning = false; }
+        })(t0);
       };
       jog.addEventListener('pointerup', endJog);
       jog.addEventListener('pointercancel', function () { jd = null; jog.classList.remove('is-grab'); setRot(0); });
     }
 
     /* transporte del deck 2 -> reproductor de arriba */
-    rb.querySelector('.rb-btn--play').addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
-    rb.querySelector('.rb-btn--cue').addEventListener('click', function () { var b = document.querySelector('.pl-prev'); if (b) b.click(); });
+    var tap = function (sel, target) { Array.prototype.forEach.call(rb.querySelectorAll(sel), function (b) { b.addEventListener('click', function () { var t = document.querySelector(target); if (t) t.click(); }); }); };
+    tap('.rb-btn--play', '.pl-play'); tap('.rb-btn--cue', '.pl-prev'); tap('.rb-btn--prev', '.pl-prev'); tap('.rb-btn--next', '.pl-next');
+    var playBtns = rb.querySelectorAll('.rb-btn--play'), wasPlaying = null;
     rb.querySelector('.rb-wave__press').addEventListener('click', function () { var b = document.querySelector('.pl-play'); if (b) b.click(); });
 
     /* forma de onda grande: una sola onda (la del tema que suena) que corre con la música */
@@ -207,6 +227,7 @@
       }
       var playing = html.classList.contains('is-playing');
       rb.classList.toggle('is-live', playing);
+      if (playing !== wasPlaying) { wasPlaying = playing; Array.prototype.forEach.call(playBtns, function (b) { b.textContent = playing ? '❚❚' : '▶'; }); }
       if (pm) {
         Array.prototype.forEach.call(npTimes, function (e) { e.textContent = pm.textContent; });
         var sNow = secs(pm.textContent);

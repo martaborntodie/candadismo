@@ -1317,3 +1317,38 @@ html.is-playing .rb-jogview__led { animation: jog-spin 3.6s linear infinite reve
 .rb-jogview.is-grab { cursor: grabbing; }
 .rb .rb-main .rb-video .dj__hero .slides { transform: rotate(var(--rot, 0deg)); }
 .rb-video__hint { font-style: normal; color: #6f737a; letter-spacing: .06em; text-transform: none; }
+
+/* controles alrededor del plato (como en una CDJ) */
+.rb-jc { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.rb-jc > * { pointer-events: auto; position: absolute; }
+.rb-jc__np { left: 16px; top: 14px; max-width: calc((100% - var(--jd)) / 2 + 40px); display: flex; flex-direction: column; gap: 2px; }
+.rb-jc__np small, .rb-jc__right small { font-size: 9px; letter-spacing: .14em; color: #6f737a; }
+.rb-jc__np b { font-size: 13px; font-weight: 500; color: #fff; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; }
+.rb-jc__np span { font-size: 22px; color: #fff; font-variant-numeric: tabular-nums; }
+.rb-jc__left { left: 16px; bottom: 16px; display: flex; flex-direction: column; gap: 14px; }
+.rb-jc__right { right: 16px; bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.rb-jc .rb-btn { width: 56px; height: 56px; font-size: 11px; }
+.rb-jc .rb-btn--play { font-size: 16px; }
+.rb-btn--trk { width: 46px !important; height: 30px !important; border-radius: 4px; border: 1px solid #3a3d43; color: #dfe1e4; font-size: 10px !important; letter-spacing: -.05em; }
+.rb-btn--trk:hover { border-color: #fff; }
+html.is-playing .rb-btn--play { box-shadow: 0 0 14px rgba(47,211,108,.55); }
+/* las fotos giran con la música */
+@keyframes disc-rot { to { rotate: 360deg; } }
+.rb .rb-main .rb-video .dj__hero .slides { animation: disc-rot 1.8s linear infinite; animation-play-state: paused; }
+html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation-play-state: running; }
+@media (prefers-reduced-motion: reduce) { .rb .rb-main .rb-video .dj__hero .slides { animation: none; } }
+@media (max-width: 720px) {
+  .rb-main .rb-video__screen { flex-wrap: wrap; height: auto !important; padding: 14px 0 0; }
+  .rb-main .rb-video .dj__hero, .rb-jogview { margin-top: 0; }
+  .rb-jogview { top: calc(14px + (100vw - 96px) / 2); }
+  .rb .rb-main .rb-video .dj__hero { margin: 23px 0 30px; }
+  .rb-jc { position: static; width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px; padding: 12px 14px 16px; border-top: 1px solid #26272b; }
+  .rb-jc > * { position: static; }
+  .rb-jc__np { max-width: none; order: 2; }
+  .rb-jc__left { flex-direction: row; order: 1; }
+  .rb-jc__right { flex-direction: row; order: 3; }
+  .rb-jc__right small { display: none; }
+  .rb-jc .rb-btn { width: 48px; height: 48px; }
+}
+.rb-video { overflow: hidden; }
+@media (max-width: 720px) { .rb-jogview { top: calc(37px + (100vw - 96px) / 2); } }
