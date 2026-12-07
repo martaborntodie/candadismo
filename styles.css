@@ -1285,3 +1285,30 @@ a.rb-row:hover, .rb-row--live:hover { background: #222327; }
 .player.is-scrubbing .pl-bar { height: 4px; }
 .rb-wave { cursor: grab; touch-action: pan-y; }
 .rb-wave.is-scrubbing { cursor: grabbing; }
+
+/* Fotos y vídeos dentro del plato de la CDJ (jog display, como la portada del tema en una CDJ-3000) */
+.rb-main .rb-video__screen { --jd: min(calc(var(--vh) - 56px), 92%); position: relative; }
+.rb .rb-main .rb-video .dj__hero { width: var(--jd) !important; aspect-ratio: 1 !important; max-height: none; border-radius: 50%; overflow: hidden; z-index: 2; background: #000;
+  box-shadow: 0 0 0 3px #0c0c0d, 0 0 0 5px rgba(120,200,255,.35), 0 0 24px rgba(80,160,255,.25), inset 0 0 30px rgba(0,0,0,.6); }
+.rb .rb-main .rb-video .dj__hero .slides img, .rb .rb-main .rb-video .dj__hero .slides video { object-fit: cover !important; object-position: 50% 35%; }
+.rb .rb-main .rb-video .dj__hero .slides__dots { left: 50%; right: auto; bottom: 7%; transform: translateX(-50%); }
+.rb .rb-main .rb-video .dj__hero::before { content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: 3; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, transparent 62%, rgba(0,0,0,.35) 100%), linear-gradient(135deg, rgba(255,255,255,.14), transparent 40%); }
+.rb-jogview { position: absolute; left: 50%; top: 50%; width: calc(var(--jd) + 46px); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; z-index: 1; }
+.rb-jogview__ring { position: absolute; inset: 0; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, #9aa0a8 0 1.2deg, #2a2c30 1.2deg 5deg), radial-gradient(circle, #1a1b1e 60%, #3a3d43 100%);
+  -webkit-mask: radial-gradient(circle, transparent calc(50% - 22px), #000 calc(50% - 21px)); mask: radial-gradient(circle, transparent calc(50% - 22px), #000 calc(50% - 21px));
+  box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.rb-jogview__ring i { position: absolute; left: 50%; top: 2px; width: 4px; height: 18px; margin-left: -2px; background: #fff; border-radius: 2px; box-shadow: 0 0 6px #fff; }
+.rb-jogview__led { position: absolute; inset: 14px; border-radius: 50%; border: 2px solid transparent; border-top-color: rgba(120,200,255,.9); border-right-color: rgba(120,200,255,.35); filter: drop-shadow(0 0 4px rgba(120,200,255,.8)); }
+html.is-playing .rb-jogview__ring { animation: jog-spin 1.8s linear infinite; }
+html.is-playing .rb-jogview__led { animation: jog-spin 3.6s linear infinite reverse; }
+.rb-video__yt:not([hidden]) ~ .rb-jogview { display: none; }
+.rb-video__yt { z-index: 4; }
+@media (prefers-reduced-motion: reduce) { .rb-jogview__ring, .rb-jogview__led { animation: none !important; } }
+@media (max-width: 720px) {
+  .rb-main .rb-video__screen { --jd: calc(100vw - 80px); height: calc(100vw + 10px); }
+  .rb-video__yt:not([hidden]) { position: absolute; inset: 0; aspect-ratio: auto; }
+}
+.rb-main .rb-video__screen { --jd: min(calc(var(--vh) - 100px), 84%); }
+@media (max-width: 720px) { .rb-main .rb-video__screen { --jd: calc(100vw - 96px); height: calc(100vw - 10px); flex: none; } }
