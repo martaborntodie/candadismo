@@ -1395,3 +1395,5 @@ html.is-playing .rb .rb-main .rb-video .dj__hero .slides { animation-play-state:
   .rb-video__bar { justify-content: center; }
   .rb-jc { grid-template-columns: auto minmax(0, 1fr) auto; }
 }
+/* proyectos con varias piezas: el texto queda arriba (fijo) mientras bajas por las imágenes */
+.pm__media--stack + .pm__body { align-self: start; position: sticky; top: 0; }
